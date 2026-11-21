@@ -1,6 +1,8 @@
 <?php
 /**
- * Приёмник форм сайта marketing-ai-pk.ru — версия 2.2 (по ревью).
+ * Приёмник форм сайта marketing-ai-pk.ru — версия 2.3 (по ревью: rate-limit
+ * декодирует счётчик в PHP-массивы, поля защищены от не-скаляров, MIME сравнивается
+ * точно, fileperms() проверяется, Unicode-валидация через \p{L}\p{N}).
  *
  * Архитектура (первичный сбор по ст. 18 ФЗ-152):
  *  1) отсечь ботов: Origin-allowlist, honeypot, rate-limit, лимит размера тела;
@@ -31,7 +33,7 @@ const ALLOWED_ORIGINS = [
     'https://www.marketing-ai-pk.ru',
     'https://marketing-ai-pk.ru',
 ];
-const ENABLE_DEV_ORIGINS = true;               // ← ПЕРЕКЛЮЧИТЬ В false ПОСЛЕ ПРИЁМКИ ТЕСТОВ
+const ENABLE_DEV_ORIGINS = false;              // dev-источники отключены перед загрузкой на Timeweb
 const DEV_EXTRA_ORIGINS  = ['http://localhost:8090'];
 
 // ---------- Базовые ответы ----------
