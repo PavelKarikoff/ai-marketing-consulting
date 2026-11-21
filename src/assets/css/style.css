@@ -274,12 +274,12 @@ code { font-size: 0.92em; background: var(--bg-soft); padding: 1px 5px; border-r
    Адаптив: mobile — первый breakpoint, дальше расширение
    ============================================================ */
 @media (min-width: 640px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .hero-cta .btn { min-width: auto; }
 }
 
 @media (min-width: 900px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
   .section-flagship .pill-list { gap: 14px; }
 }
 
