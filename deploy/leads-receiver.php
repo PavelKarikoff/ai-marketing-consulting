@@ -1,37 +1,49 @@
 <?php
 /**
- * Приёмник форм сайта marketing-ai-pk.ru на хостинге pavelkarikoff.ru (Timeweb, DF в РФ).
+ * Приёмник форм сайта marketing-ai-pk.ru — версия 2 (после ревью).
  *
- * Задачи (этап локализации по ФЗ-152, ст. 18):
- *  - принять обращение из формы, проверить honeypot/согласие/лимиты;
- *  - СДЕЛАТЬ ПЕРВИЧНУЮ ЗАПИСЬ данных в файловую систему хостинга в РФ (JSONL вне webroot);
- *  - отправить уведомление оператору на e-mail.
+ * Архитектура (локализация первичного сбора по ст. 18 ФЗ-152):
+ *  1) принять обращение, отсечь ботов (honeypot, rate-limit), валидировать;
+ *  2) сделать ПЕРВИЧНУЮ ЗАПИСЬ в JSONL на файловой системе хостинга в РФ,
+ *     вне публичного корня; при невозможности гарантировать каталог/права — отказ,
+ *     НИКАКИХ fallback-каталогов внутри webroot;
+ *  3) отправить уведомление оператору на e-mail (отказ mail() не теряет заявку).
  *
- * Деплой: этот файл кладётся в public_html/api/leads-receiver.php домена pavelkarikoff.ru.
- * Локации: __DIR__ = .../public_html/api, поэтому каталог данных по умолчанию
- *          выбирается на 2 уровня выше — вне публичного корня.
+ * Деплой: файл размещается в public_html/api/leads-receiver.php домена
+ * pavelkarikoff.ru (Timeweb, дата-центр РФ). Формы отправляются с сайта
+ * www.marketing-ai-pk.ru — оба домена в схеме задействованы осознанно.
  */
 
 date_default_timezone_set('Europe/Moscow');
 mb_internal_encoding('UTF-8');
 
-const MAIL_TO      = 'pkarikov@yandex.ru';
-const MAIL_FROM    = 'no-reply@pavelkarikoff.ru';
-const MAIL_SUBJECT = 'Заявка с сайта marketing-ai-pk.ru';
+const MAIL_TO         = 'pkarikov@yandex.ru';
+const MAIL_FROM       = 'no-reply@pavelkarikoff.ru';
+const MAIL_SUBJECT    = 'Заявка с сайта marketing-ai-pk.ru';
+const CONSENT_VERSION = 'v1-2026-11-21'; // версия текста согласия, показанного в форме
 
-// Разрешённые домены-источники форм (Origin проверяется)
+// Домены-источники форм. CORS ни в каком виде не является авторизацией:
+// строгая проверка Origin отсекает случайные запросы, авторизационно работают
+// honeypot + rate-limit + обязательное согласие.
 const ALLOWED_ORIGINS = [
     'https://www.marketing-ai-pk.ru',
     'https://marketing-ai-pk.ru',
-    'http://localhost:8090', // dev-сервер нового сайта
+    'http://localhost:8090', // dev-сборка нового сайта
 ];
 
-// Каталог первичного хранения: вне публичного корня (../.. от папки с этим файлом)
-$LEADS_DIR = dirname(__DIR__, 2) . '/leads-data';
-if (!is_dir($LEADS_DIR)) { @mkdir($LEADS_DIR, 0740, true); }
-if (!is_dir($LEADS_DIR)) { $LEADS_DIR = __DIR__ . '/__leads-data'; @mkdir($LEADS_DIR, 0740, true); }
+// ---------- Базовые ответы ----------
 
-// ---------- Ответ клиенту ----------
+function respond(bool $ok, string $message, int $code = 200): never {
+    http_response_code($code);
+    echo json_encode(['success' => $ok, 'message' => $message]);
+    exit;
+}
+
+/** Отказ по хранилищу: без деталей о путях клиенту, путь — только в error_log. */
+function respond_storage(string $logReason): never {
+    error_log('leads-receiver: storage ' . $logReason);
+    respond(false, 'Приём обращений временно недоступен. Напишите напрямую на pkarikov@yandex.ru.');
+}
 
 function cors_headers(): void {
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -51,53 +63,50 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     exit;
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Метод не поддерживается']);
-    exit;
-}
-
-function respond(bool $ok, string $message = ''): never {
-    echo json_encode(['success' => $ok, 'message' => $message]);
-    exit;
+    respond(false, 'Метод не поддерживается', 405);
 }
 
 // ---------- Входные данные (multipart или JSON) ----------
 
-$raw  = file_get_contents('php://input') ?: '';
-$isJson = (($_SERVER['CONTENT_TYPE'] ?? '') && str_contains($_SERVER['CONTENT_TYPE'], 'application/json'));
+$raw    = file_get_contents('php://input') ?: '';
+$isJson = (($_SERVER['CONTENT_TYPE'] ?? '') !== '' && str_contains($_SERVER['CONTENT_TYPE'], 'application/json'));
+$data   = $isJson ? (json_decode($raw, true) ?: []) : $_POST;
 
-if ($isJson) {
-    $data = json_decode($raw, true) ?: [];
-} else {
-    $data = $_POST;
-}
+/** Однострочная санитизация: без тегов, NUL и переносов, с лимитом длины — для полей-строк. */
+$cleanLine = static function (string $key, int $maxLen): string {
+    $v = trim((string)($GLOBALS['data'][$key] ?? ''));
+    $v = str_replace(["\0"], '', $v);
+    $v = strip_tags($v);
+    $v = preg_replace('/[\r\n\x00]+/u', ' ', $v);
+    return mb_substr(trim($v), 0, $maxLen);
+};
 
-$clean = function (string $key, int $maxLen): string {
+/** Многострочный текст обращения: без тегов и NUL; переносы сохраняются —
+ *  поле используется только в JSONL (JSON экранирует) и в теле письма, не в заголовках. */
+$cleanText = static function (string $key, int $maxLen): string {
     $v = trim((string)($GLOBALS['data'][$key] ?? ''));
     $v = str_replace(["\0"], '', $v);
     return mb_substr(strip_tags($v), 0, $maxLen);
 };
 
-$name     = $clean('name', 100);
-$contact  = $clean('contact', 160);
-$company  = $clean('company', 200);
-$task     = $clean('task', 2000);
-$subject  = $clean('subject', 150) ?: 'Обращение с сайта marketing-ai-pk.ru';
-// Защита от инъекции заголовков письма: Subject идёт в заголовок mail() — CR/LF там запрещены
-$subject  = preg_replace('/[\r\n\x00]+/u', ' ', $subject);
-$page     = $clean('page', 200);
+$name     = $cleanLine('name', 100);
+$contact  = $cleanLine('contact', 160);
+$company  = $cleanLine('company', 200);
+$task     = $cleanText('task', 2000);
+$subject  = $cleanLine('subject', 150) ?: 'Обращение с сайта marketing-ai-pk.ru';
+$page     = $cleanLine('page', 200);
 $consent  = (bool)($data['consent'] ?? false);
 $botcheck = trim((string)($data['botcheck'] ?? ''));
 
-$ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? ($_SERVER['REMOTE_ADDR'] ?? '');
-$ip = explode(',', $ip)[0];
-$ip = trim(substr($ip, 0, 60));
+// IP: по умолчанию только REMOTE_ADDR. Заголовки прокси (X-Forwarded-For и др.)
+// не доверяем: на shared-хостинге не гарантировано доверенное прокси, клиент их подделывает.
+$ip = trim(substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45));
 $ua = mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300);
 
 // ---------- Отсечение ботов ----------
 
-// honeypot: человек поля не видит; бот может проставить — отвечаем «успешно» и молчим
 if ($botcheck !== '') {
+    // honeypot заполнен — бот. Отвечаем «успешно» и ничего не делаем.
     respond(true, 'ok');
 }
 
@@ -106,48 +115,93 @@ if ($botcheck !== '') {
 if (!$consent) {
     respond(false, 'Отсутствует согласие на обработку персональных данных.');
 }
-if ($name === '' || $contact === '' || $task === '') {
-    respond(false, 'Заполните обязательные поля.');
+$required = ['Имя' => $name, 'Контакт' => $contact, 'О задаче' => $task];
+foreach ($required as $label => $value) {
+    if ($value === '') {
+        respond(false, 'Заполните обязательные поля.');
+    }
+    if (preg_match('/[a-zA-Zа-яА-Я0-9]/u', $value) !== 1) {
+        respond(false, 'В поле «' . $label . '» нет содержательных символов.');
+    }
+}
+// Контакт: минимальная длина, содержательность уже проверена выше
+if (mb_strlen($contact) < 5) {
+    respond(false, 'Укажите телефон, Telegram или e-mail.');
 }
 
-// Простой rate-limit: не более 10 обращений в минуту с одного IP
+// ---------- Каталог первичного хранения: только вне webroot, без fallback ----------
+
+$LEADS_DIR = dirname(__DIR__, 2) . '/leads-data';
+if (!is_dir($LEADS_DIR) && !@mkdir($LEADS_DIR, 0740, true) && !is_dir($LEADS_DIR)) {
+    respond_storage('не удалось создать каталог данных');
+}
+if (!is_dir($LEADS_DIR) || !is_writable($LEADS_DIR)) {
+    respond_storage('каталог данных недоступен для записи');
+}
+// Фактические права: без доступа "others"; если выставлены иначе — пробуем выставить
+$mode = fileperms($LEADS_DIR) & 0777;
+if (($mode & 0077) !== 0) {
+    @chmod($LEADS_DIR, 0740);
+    $mode = fileperms($LEADS_DIR) & 0777;
+    if (($mode & 0077) !== 0) {
+        respond_storage('недопустимые права на каталог данных');
+    }
+}
+
+// ---------- Rate-limit: атомарное обновление счётчика под flock ----------
+
 $rateFile = $LEADS_DIR . '/.rate.json';
 $now = time();
-$rate = is_file($rateFile) ? (json_decode((string)file_get_contents($rateFile), true) ?: []) : [];
-$rate = array_filter($rate, fn(array $t) => ($t['t'] > $now - 60));
-$sameIp = array_values(array_filter($rate, fn(array $t) => $t['ip'] === $ip));
-if (count($sameIp) >= 10) {
-    http_response_code(429);
-    respond(false, 'Слишком много обращений с одного адреса. Попробуйте позже.');
+$rateOk = true;
+$fh = @fopen($rateFile, 'c+');
+if ($fh === false) {
+    respond_storage('не удалось открыть счётчик лимитов');
+}
+if (!flock($fh, LOCK_EX)) {
+    fclose($fh);
+    respond_storage('не удалось заблокировать счётчик лимитов');
+}
+$rate = json_decode((string)stream_get_contents($fh), true) ?: [];
+if (!is_array($rate)) { $rate = []; }
+$rate = array_values(array_filter($rate, static fn(array $t): bool => is_array($t) && ($t['t'] ?? 0) > $now - 60));
+$sameIpCount = count(array_filter($rate, static fn(array $t): bool => ($t['ip'] ?? '') === $ip));
+if ($sameIpCount >= 10) {
+    flock($fh, LOCK_UN);
+    fclose($fh);
+    respond(false, 'Слишком много обращений с одного адреса. Попробуйте позже.', 429);
 }
 $rate[] = ['t' => $now, 'ip' => $ip];
-@file_put_contents($rateFile, json_encode($rate), LOCK_EX);
+$rateJson = json_encode($rate) ?: '[]';
+ftruncate($fh, 0);
+rewind($fh);
+fwrite($fh, $rateJson);
+fflush($fh);
+flock($fh, LOCK_UN);
+fclose($fh);
 
-// ---------- Первичная запись: JSONL вне webroot (локализация по ст. 18 ФЗ-152) ----------
+// ---------- Первичная запись: JSONL вне webroot ----------
 
 $leadFile = $LEADS_DIR . '/leads-' . date('Y-m') . '.jsonl';
 $record = [
-    'id'         => date('Ymd-His') . '-' . substr(bin2hex(random_bytes(4)), 0, 8),
-    'created_at' => date('c'),
-    'subject'    => $subject,
-    'page'       => $page,
-    'name'       => $name,
-    'contact'    => $contact,
-    'company'    => $company,
-    'task'       => $task,
-    'ip'         => $ip,
-    'ua'         => $ua,
+    'id'              => date('Ymd-His') . '-' . substr(bin2hex(random_bytes(4)), 0, 8),
+    'created_at'      => date('c'),
+    'subject'         => $subject,
+    'page'            => $page,
+    'name'            => $name,
+    'contact'         => $contact,
+    'company'         => $company,
+    'task'            => $task,
+    'consent_version' => CONSENT_VERSION,
+    'consent_given'   => true,
+    'ip'              => $ip,
+    'ua'              => $ua,
 ];
 
 $locked = @file_put_contents($leadFile, json_encode($record, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
-if ($locked !== false) {
-    // Каталог создаётся 0740; файл — без доступа на чтение посторонним
-    @chmod($leadFile, 0640);
-}
 if ($locked === false) {
-    error_log('leads-receiver: не удалось записать ' . $leadFile);
-    respond(false, 'Не удалось принять обращение. Напишите напрямую на pkarikov@yandex.ru.');
+    respond_storage('не удалось записать обращение');
 }
+@chmod($leadFile, 0640); // чтение посторонними недопустимо
 
 // ---------- Уведомление оператору ----------
 
@@ -156,8 +210,10 @@ $mailBody = "Новое обращение с сайта marketing-ai-pk.ru\n\n"
     . "Имя: {$name}\nКонтакт: {$contact}\n"
     . ($company !== '' ? "Компания: {$company}\n" : '')
     . "\nО задаче:\n{$task}\n\n"
+    . "Согласие: " . CONSENT_VERSION . " (записано)\n"
     . "Время: " . date('d.m.Y H:i') . " (МСК)\n";
 
+// Subject идёт в заголовок: кодируем base64 — CR/LF и инъекция исключены структурой
 $encodedSubject = '=?UTF-8?B?' . base64_encode(MAIL_SUBJECT . ': ' . $subject) . '?=';
 $headers = implode("\r\n", [
     'From: ' . MAIL_FROM,
