@@ -1,0 +1,14 @@
+---
+permalink: /robots.txt
+layout: false
+---
+{%- if isProd %}
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml
+{%- else %}
+# Preview / локальная сборка — индексация закрыта
+User-agent: *
+Disallow: /
+{%- endif %}

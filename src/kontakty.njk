@@ -17,22 +17,9 @@ description: "Свяжитесь с Павлом Кариковым: форма 
 
 <section class="section">
   <h2>Напишите о задаче</h2>
-  <form class="lead-form" onsubmit="return false;" aria-label="Форма обращения">
-    <div class="form-row">
-      <label for="f-name">Ваше имя</label>
-      <input id="f-name" name="name" type="text" placeholder="Имя" autocomplete="name">
-    </div>
-    <div class="form-row">
-      <label for="f-contact">Контакт для связи</label>
-      <input id="f-contact" name="contact" type="text" placeholder="Телефон, Telegram или e-mail" autocomplete="email">
-    </div>
-    <div class="form-row">
-      <label for="f-task">О задаче</label>
-      <textarea id="f-task" name="task" rows="4" placeholder="2–4 строки: какой процесс или задача, что уже пробовали, что важно получить"></textarea>
-    </div>
-    <p class="meta-muted">Форма подключается к сервису отправки на этапе технической приёмки — сейчас не отправляет данные.</p>
-    <button class="btn btn-primary" type="submit" disabled>Отправить обращение</button>
-  </form>
+  {%- set formSubject = "Обращение с сайта marketing-ai-pk.ru" %}
+  {%- set withCompany = false %}
+  {%- include "partials/lead-form.njk" %}
 
   <h2>Или в удобном канале</h2>
   <ul class="check-list">

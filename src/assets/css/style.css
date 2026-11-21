@@ -257,6 +257,14 @@ code { font-size: 0.92em; background: var(--bg-soft); padding: 1px 5px; border-r
 .lead-form input:focus, .lead-form textarea:focus {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
 }
+.lead-form input[aria-invalid="true"] { border-color: var(--ink-soft); }
+.form-consent {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.82rem; color: var(--ink-faint); line-height: 1.45;
+}
+.form-consent input { width: auto; margin-top: 3px; accent-color: var(--accent); }
+.lead-form .form-error { color: #9a3324; font-size: 0.86rem; margin: 0; }
+.lead-form .form-success { color: #1f6b3a; font-size: 0.92rem; font-weight: 550; margin: 0; }
 
 /* --- Футер --- */
 .site-footer {
