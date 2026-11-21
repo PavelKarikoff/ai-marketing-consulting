@@ -23,7 +23,7 @@ mb_internal_encoding('UTF-8');
 const MAIL_TO         = 'pkarikov@yandex.ru';
 const MAIL_FROM       = 'no-reply@pavelkarikoff.ru';
 const MAIL_SUBJECT    = 'Заявка с сайта marketing-ai-pk.ru';
-const CONSENT_VERSION = 'v1-2026-11-21'; // версия текста согласия, показанного в форме
+const CONSENT_VERSION = 'v2-2026-11-22'; // версия текста согласия, показанного в форме (v2 = схема Timeweb-приёмника)
 
 const MAX_BODY_BYTES  = 32768; // лимит тела запроса (32 КБ)
 
