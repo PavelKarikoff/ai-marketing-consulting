@@ -1,0 +1,92 @@
+/* Каркасная тема этапа 1 (заглушки). Финальная дизайн-система — этап 3. */
+
+:root {
+  --ink: #16202b;
+  --ink-soft: #4a5a6a;
+  --line: #dde3ea;
+  --bg: #ffffff;
+  --bg-soft: #f5f7f9;
+  --accent: #0f62fe;
+  --accent-soft: #e8f0fe;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Шапка */
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 14px 20px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; text-decoration: none; color: var(--ink); font-size: 1.05rem; }
+.brand-sub { display: block; font-size: 0.72rem; color: var(--ink-soft); font-weight: 400; }
+.site-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.site-nav a { text-decoration: none; color: var(--ink); font-size: 0.95rem; }
+.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+/* Dropdown «Услуги» без JS: <details> */
+.nav-dropdown { position: relative; }
+.nav-dropdown[open] summary,
+.nav-dropdown summary { cursor: pointer; list-style: none; font-size: 0.95rem; }
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+.nav-dropdown ul {
+  list-style: none; margin: 8px 0 0; padding: 6px;
+  position: absolute; z-index: 10; min-width: 260px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(22,32,43,.12);
+}
+.nav-dropdown li { padding: 2px 0; }
+.nav-dropdown a { display: block; padding: 6px 10px; border-radius: 6px; }
+.nav-dropdown a:hover { background: var(--bg-soft); }
+
+/* Кнопки */
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: var(--radius);
+  text-decoration: none; font-size: 0.9rem; font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #0b53d6; }
+.btn-ghost { color: var(--accent); border: 1px solid var(--accent); }
+.btn-ghost:hover { background: var(--accent-soft); }
+.header-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Контент-заглушки */
+.page-main { padding: 36px 0 56px; min-height: 55vh; }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+}
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 14px 0 12px; }
+h2 { font-size: 1.3rem; margin: 26px 0 10px; }
+a { color: var(--accent); }
+.meta-muted { color: var(--ink-soft); font-size: 0.9rem; }
+
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding: 0; }
+.card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; background: var(--bg);
+}
+.card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+.card .card-link { display: inline-block; margin-top: 10px; font-size: 0.88rem; }
+
+ol.approved { padding-left: 20px; }
+li { margin: 6px 0; }
+
+/* Футер */
+.site-footer { border-top: 1px solid var(--line); background: var(--bg-soft); padding: 24px 0 32px; }
+.site-footer p { margin: 4px 0; color: var(--ink-soft); font-size: 0.88rem; }
+.site-footer a { color: var(--ink); }
+.footer-brand { font-weight: 600; color: var(--ink); }
+.draft-note { opacity: 0.75; }

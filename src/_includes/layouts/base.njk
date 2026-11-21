@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} — Павел Кариков</title>
+  {%- if description %}
+  <meta name="description" content="{{ description }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url if page.url != '/' else '' }}">
+  {#- TODO (этап 4): OG-изображение, sitemap.xml, robots.txt, Яндекс Метрика #}
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Павел Кариков
+        <span class="brand-sub">маркетинг · стратегия · AI</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Главная</a>
+        <details class="nav-dropdown">
+          <summary>Услуги <span aria-hidden="true">▾</span></summary>
+          <ul>
+            {% for s in site.services %}
+            <li><a href="{{ s.url }}" {% if page.url == s.url %}aria-current="page"{% endif %}>{{ s.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+        <a href="/kejsy/" {% if page.url.startsWith('/kejsy') %}aria-current="page"{% endif %}>Кейсы</a>
+        <a href="/obo-mne/" {% if page.url == '/obo-mne/' %}aria-current="page"{% endif %}>Обо мне</a>
+        <a href="/kontakty/" {% if page.url == '/kontakty/' %}aria-current="page"{% endif %}>Контакты</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="{{ site.cta.primary.url }}">{{ site.cta.primary.label }}</a>
+        <a class="btn btn-ghost" href="{{ site.cta.secondary.url }}">{{ site.cta.secondary.label }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      {{ content }}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Павел Кариков — маркетинговый консультант</p>
+      <p>
+        <a href="mailto:{{ site.contacts.email }}">{{ site.contacts.email }}</a> ·
+        <a href="{{ site.contacts.telegram }}">{{ site.contacts.telegramLabel }}</a>
+      </p>
+      <p>© 2026 Павел Кариков · <a href="{{ site.url }}">{{ site.url }}</a></p>
+      <p class="draft-note">Черновик новой сборки (этап 1). Тексты и дизайн на согласовании — production не обновляется.</p>
+    </div>
+  </footer>
+</body>
+</html>
