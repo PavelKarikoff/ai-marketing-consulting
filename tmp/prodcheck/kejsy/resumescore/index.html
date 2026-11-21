@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Кейс ResumeScore — Павел Кариков</title>
+  <link rel="canonical" href="https://www.marketing-ai-pk.ru/kejsy/resumescore/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="marketing-ai-pk.ru">
+  <meta property="og:url" content="https://www.marketing-ai-pk.ru/kejsy/resumescore/">
+  <meta property="og:title" content="Кейс ResumeScore — Павел Кариков">
+  <meta property="og:image" content="https://www.marketing-ai-pk.ru/assets/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(111690223, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/111690223" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script defer src="/assets/js/track.js"></script>
+  <script defer src="/assets/js/forms.js"></script>
+</head>
+<body data-metrica-id="111690223">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Павел Кариков
+        <span class="brand-sub">маркетинг · стратегия · AI</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/" >Главная</a>
+        <details class="nav-dropdown" id="nav-services">
+          <summary>Услуги <span aria-hidden="true">▾</span></summary>
+          <ul>
+            
+            <li><a href="/audit/" >
+              AI Marketing &amp; Sales Audit
+              <span>Флагманский аудит маркетинга, продаж и AI. 10 рабочих дней, 8 материалов, 90-дневная дорожная карта.</span>
+            </a></li>
+            
+            <li><a href="/strategiya/" >
+              Стратегический маркетинг
+              <span>Стратегия, позиционирование, продуктовая архитектура, каналы, аналитика, внешнее стратегическое управление.</span>
+            </a></li>
+            
+            <li><a href="/ai-transformatsiya/" >
+              AI-трансформация бизнеса
+              <span>Диагностика процессов, точки автоматизации, AI-стратегия, внедрение в маркетинг, продажи и операционку.</span>
+            </a></li>
+            
+            <li><a href="/ai-resheniya/" >
+              Разработка и внедрение AI-решений
+              <span>AI-ассистенты, агенты, RAG-системы, чат-боты, интеграции и автоматизация под конкретные бизнес-задачи.</span>
+            </a></li>
+            
+          </ul>
+        </details>
+        <a href="/kejsy/" aria-current="page">Кейсы</a>
+        <a href="/obo-mne/" >Обо мне</a>
+        <a href="/kontakty/" >Контакты</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="/audit/">Заказать AI Marketing &amp; Sales Audit</a>
+        <a class="btn btn-ghost" href="/kontakty/">Обсудить задачу</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <p class="badge">Draft · текст и показатели на согласовании перед публикацией</p>
+<h1>ResumeScore: мультиагентная AI-система анализа резюме</h1>
+<section class="section">
+  <h2>Задача</h2>
+  <p>
+    Уйти от «слепых» откликов на вакансии. Сопоставление резюме с требованиями вручную
+    — долго и субъективно: оценка зависит от настроения и усталости, а выводы не воспроизводятся.
+    Требовался последовательный и воспроизводимый процесс: оценить соответствие,
+    увидеть пробелы и подготовить аргументированный отклик.
+  </p>
+</section>
+<section class="section">
+  <h2>Моя роль</h2>
+  <p>
+    Полный цикл: постановка задачи и пользовательского сценария, мультиагентная архитектура
+    (Orchestrator, Backend Agent, Frontend Agent), промпты и LLM-логика, обработка документов,
+    интеграция с HH.ru, интерфейс, тесты и деплой.
+  </p>
+  <p class="meta-muted">
+    Статус: авторский продукт в реальной эксплуатации — используется автором лично
+    с июля 2026 года при оценке вакансий в собственном поиске работы. Публичная версия
+    выполняет реальные запросы к языковым моделям. Это сервис для собственной задачи автора,
+    не коммерческий продукт с клиентами.
+  </p>
+</section>
+<section class="section">
+  <h2>Решение</h2>
+  <ol class="steps">
+    <li>
+      <h3>Сопоставление: Match Score</h3>
+      <p>Вакансия (ссылка или текст; с HH.ru — автоматическое извлечение требований по URL) и резюме (PDF/DOCX/TXT). На выходе — процент соответствия с аргументацией: что именно совпадает и почему.</p>
+    </li>
+    <li>
+      <h3>Gap Analysis</h3>
+      <p>Какие требования подтверждены опытом полностью, какие частично, какие компетенции не отражены — и рекомендации по усилению резюме.</p>
+    </li>
+    <li>
+      <h3>Сопроводительное письмо</h3>
+      <p>При Match Score 75% и выше открывается генерация персонализированного письма под конкретную вакансию. Порог 75% — продуктовое правило, а не прогноз вероятности приглашения и не гарантия трудоустройства.</p>
+    </li>
+    <li>
+      <h3>Архитектура и модели</h3>
+      <p>Python, Streamlit, LLM-провайдеры OpenAI и DeepSeek, модульная структура с промптами, схемами, логированием и тестами. Публичная версия развёрнута с реальными запросами к моделям.</p>
+    </li>
+  </ol>
+</section>
+<section class="section">
+  <h2>Результат</h2>
+  <ul class="check-list">
+    <li><strong>80+ вакансий</strong> проанализировано и <strong>50+ сопроводительных писем</strong> подготовлено и отправлено — личная практика автора, а не показатели клиентской базы.</li>
+    <li>Доля приглашений на собеседования <strong>значительно превысила</strong> прежний показатель.</li>
+    <li><strong>Match Score 78%</strong> — результат конкретного прогона демонстрационной версии на обезличенных данных, а не универсальная характеристика точности системы.</li>
+  </ul>
+  <p class="meta-muted">
+    Границы результата: прирост приглашений измерен в личной практике без стандартизированного
+    исследования, поэтому точный процент не заявляется и весь прирост не приписывается инструменту.
+  </p>
+</section>
+<section class="section">
+  <h2>Бизнес-вывод</h2>
+  <p>
+    Это не демонстрация, а инструмент, который ежедневно работает в реальном процессе —
+    и заменил субъективную оценку воспроизводимой. Тот же принцип переносится на бизнес-задачи
+    компании: там, где решение зависит от сопоставления документов и правил, AI-система
+    делает процесс быстрее и честнее по критериям.
+  </p>
+  <p>
+    Применение в рекрутинге и HR — потенциальный сценарий продукта, а не заявленное
+    коммерческое внедрение.
+  </p>
+  <p><a class="card-link" href="/ai-resheniya/">Как такие системы строятся под задачу →</a></p>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Павел Кариков — маркетинговый консультант</p>
+      <p>
+        <a href="mailto:pkarikov@yandex.ru">pkarikov@yandex.ru</a> ·
+        <a href="https://t.me/AIPavel64_bot">Telegram-бот AIPavel64_bot</a>
+      </p>
+      <p>© 2026 Павел Кариков · <a href="https://www.marketing-ai-pk.ru">https://www.marketing-ai-pk.ru</a></p>
+      <p class="draft-note">Черновик новой сборки (этап 4, тех-блок). Production не обновляется.</p>
+    </div>
+  </footer>
+
+  <script defer>
+    // Dropdown «Услуги»: закрытие по клику вне и по Escape
+    (function () {
+      var dd = document.getElementById('nav-services');
+      if (!dd) return;
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) dd.removeAttribute('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dd.removeAttribute('open');
+      });
+    })();
+  </script>
+</body>
+</html>
