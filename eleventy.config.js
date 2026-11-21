@@ -1,3 +1,5 @@
+import "dotenv/config";
+
 export default function (eleventyConfig) {
   // Ассеты копируются как есть (css/js/фото/шрифты)
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
