@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
   <title>{{ title }} — Павел Кариков</title>
   {%- if description %}
   <meta name="description" content="{{ description }}">
@@ -19,11 +20,14 @@
       </a>
       <nav class="site-nav" aria-label="Основная навигация">
         <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Главная</a>
-        <details class="nav-dropdown">
+        <details class="nav-dropdown" id="nav-services">
           <summary>Услуги <span aria-hidden="true">▾</span></summary>
           <ul>
             {% for s in site.services %}
-            <li><a href="{{ s.url }}" {% if page.url == s.url %}aria-current="page"{% endif %}>{{ s.title }}</a></li>
+            <li><a href="{{ s.url }}" {% if page.url == s.url %}aria-current="page"{% endif %}>
+              {{ s.title }}
+              <span>{{ s.desc }}</span>
+            </a></li>
             {% endfor %}
           </ul>
         </details>
@@ -38,10 +42,8 @@
     </div>
   </header>
 
-  <main class="page-main">
-    <div class="container">
-      {{ content }}
-    </div>
+  <main class="page-main container">
+    {{ content }}
   </main>
 
   <footer class="site-footer">
@@ -52,8 +54,22 @@
         <a href="{{ site.contacts.telegram }}">{{ site.contacts.telegramLabel }}</a>
       </p>
       <p>© 2026 Павел Кариков · <a href="{{ site.url }}">{{ site.url }}</a></p>
-      <p class="draft-note">Черновик новой сборки (этап 1). Тексты и дизайн на согласовании — production не обновляется.</p>
+      <p class="draft-note">Черновик новой сборки (этап 3, дизайн). Production не обновляется.</p>
     </div>
   </footer>
+
+  <script defer>
+    // Dropdown «Услуги»: закрытие по клику вне и по Escape
+    (function () {
+      var dd = document.getElementById('nav-services');
+      if (!dd) return;
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) dd.removeAttribute('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dd.removeAttribute('open');
+      });
+    })();
+  </script>
 </body>
 </html>
