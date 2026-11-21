@@ -1,30 +1,129 @@
 ---
 layout: layouts/base.njk
-title: Главная
-description: Павел Кариков — маркетинговый консультант. Стратегический консалтинг, AI-трансформация и разработка AI-решений для бизнеса.
+title: Маркетинг, продажи и AI — консультант Павел Кариков
+description: "Консултант по маркетингу, продажам и внедрению AI. Стратегический маркетинг, AI-трансформация бизнеса, разработка AI-решений. Флагманский продукт — AI Marketing & Sales Audit: 10 рабочих дней, 8 материалов, 90-дневная дорожная карта."
 ---
-<p class="badge">Заглушка · этап 1 — текст главной готовится в этапе 2</p>
 
-<h1>Павел Кариков — маркетинговый консультант</h1>
-<p class="meta-muted">Позиционирование, проблемы клиентов, три направления, флагманский аудит, кейсы и CTA будут здесь. Драфт-структура главной:</p>
+<!-- ЭТАП 2 (draft на согласование): текст главной. Дизайн-оформление секций — этап 3. -->
 
-<h2>Три направления услуг</h2>
-<div class="cards">
-  {% for s in site.services %}
-  <article class="card">
-    <h3>{{ s.title }}{% if s.flagship %} · флагман{% endif %}</h3>
-    <p>{{ s.desc }}</p>
-    <a class="card-link" href="{{ s.url }}">Подробнее →</a>
-  </article>
-  {% endfor %}
-</div>
+<section class="hero">
+  <h1>Маркетинг, продажи и AI — как одна управляемая система</h1>
+  <p class="hero-lead">
+    Я консультирую компании, у которых маркетинг есть, а управляемого результата нет:
+    каналы работают по отдельности, вклад «низкой воронки» не измеряется, AI-внедрения
+    не выходят за пределы экспериментов. Диагностирую, выстраиваю систему — и внедряю
+    AI там, где он даёт заявки, сделки и экономию ресурсов, а не отчёт о «революции».
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="{{ site.cta.primary.url }}">{{ site.cta.primary.label }}</a>
+    <a class="btn btn-ghost" href="{{ site.cta.secondary.url }}">{{ site.cta.secondary.label }}</a>
+  </div>
+  <p class="hero-facts">25+ лет в маркетинге · digital с 2017 года · AI-практика с 2025 · преподаватель НИТУ МИСИС</p>
+</section>
 
-<h2>Кейсы</h2>
-<p class="meta-muted">ConcordLife · ГК «Проект» · AI_sale · OfferDesk · ResumeScore — <a href="/kejsy/">страница кейсов</a>.</p>
+<section class="section">
+  <h2>С чем ко мне приходят</h2>
+  <p class="section-lead">За консультацией почти всегда стоит не «новая реклама», а управленческая проблема:</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Маркетинг как набор кампаний</h3>
+      <p>Каналы запущены, отчёты ведутся, но никто не может ответить, что именно приносит продажи и куда переносить бюджет.</p>
+    </article>
+    <article class="card">
+      <h3>Реклама расходует, конверсия проседает</h3>
+      <p>Охваты и клики растут, а заявки и сделки — нет. Верх воронки отделён от продаж, и потери видны только в выручке.</p>
+    </article>
+    <article class="card">
+      <h3>AI внедрили, эффекта нет</h3>
+      <p>Чат-боты и промпты уже есть, а процессы не изменились: автоматизировали хаос и получили быстрый хаос.</p>
+    </article>
+    <article class="card">
+      <h3>Ответственность размазана</h3>
+      <p>Маркетолог, агентства, подрядчики — в наличии. Владельца стратегии, отвечающего за выручку, — нет.</p>
+    </article>
+  </div>
+</section>
 
-<h2>Статус сборки</h2>
-<ol class="approved">
-  <li>Главные тексты — этап 2</li>
-  <li>Флагманский аудит — <a href="/audit/">/audit/</a></li>
-  <li>Кейсы — 5 страниц, draft-версии на согласовании</li>
-</ol>
+<section class="section">
+  <h2>Три направления работы</h2>
+  <p class="section-lead">Вход в любую из задач — через диагностику: сначала видим картину, потом делаем решения.</p>
+  <div class="cards">
+    {% for s in site.services if not s.flagship %}
+    <article class="card">
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+      <a class="card-link" href="{{ s.url }}">Подробнее →</a>
+    </article>
+    {% endfor %}
+    {% for s in site.services if s.flagship %}
+    <article class="card card-flagship">
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+      <a class="card-link" href="{{ s.url }}">Подробнее →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-flagship">
+  <h2>Флагманский продукт: AI Marketing &amp; Sales Audit</h2>
+  <p class="section-lead">
+    Не «интересный отчёт», а карта управленческих решений: что в маркетинге и продажах работает,
+    что тормозит выручку, где AI даст эффект — и в каком порядке это исправлять.
+  </p>
+  <ul class="pill-list">
+    <li class="pill">10 рабочих дней</li>
+    <li class="pill">150 000 ₽</li>
+    <li class="pill">8 итоговых материалов</li>
+    <li class="pill">90-дневная дорожная карта</li>
+  </ul>
+  <p><a class="btn btn-primary" href="/audit/">Подробнее об аудите →</a></p>
+</section>
+
+<section class="section">
+  <h2>Кейсы</h2>
+  <p class="section-lead">Реальные проекты и инструменты — с указанием того, что подтверждено показателями, а что является прототипом.</p>
+  <div class="cards">
+    {% for c in collections.kejs | sort(false, false, "data.order") %}
+    <article class="card">
+      <h3>{{ c.data.client }}</h3>
+      <p>{{ c.data.summary }}</p>
+      <a class="card-link" href="{{ c.url }}">Открыть кейс →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section facts">
+  <h2>Экспертиза, за которой стоит работа</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>25+ лет в маркетинге</h3>
+      <p>От бренд- и продуктового маркетинга до перформанса — с фокусом на измеримый результат, а не на охваты ради отчётов. Подход брендперформанс: долгосрочный бренд работает вместе с тактическими каналами.</p>
+    </article>
+    <article class="card">
+      <h3>Digital с 2017 года</h3>
+      <p>Медиастратегии, платное продвижение (Яндекс Директ, VK Ads, TG Ads), сквозная аналитика и экономика каналов.</p>
+    </article>
+    <article class="card">
+      <h3>AI-практика с 2025</h3>
+      <p>Системное применение AI в реальных бизнес-процессах: ассистенты, агенты, автоматизация маркетинга, продаж и операционки — на своих проектах и у клиентов.</p>
+    </article>
+    <article class="card">
+      <h3>Преподавание с 2023</h3>
+      <p>НИТУ МИСИС, авторский курс «Взаимодействие с социальными медиа» (108 ак. ч., бакалавры 2 курса). Решения нужно объяснять так, чтобы их принимал бизнес — этому я постоянно учусь и учу.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <h2>С чего начать</h2>
+  <p class="section-lead">
+    Стандартный маршрут: аудит → стратегия → внедрение. Если задача уже сформулирована —
+    начнём с неё; если хочется начать с картины в целом — с AI Marketing &amp; Sales Audit.
+  </p>
+  <p>
+    <a class="btn btn-primary" href="{{ site.cta.primary.url }}">{{ site.cta.primary.label }}</a>
+    <a class="btn btn-ghost" href="{{ site.cta.secondary.url }}">{{ site.cta.secondary.label }}</a>
+  </p>
+</section>
