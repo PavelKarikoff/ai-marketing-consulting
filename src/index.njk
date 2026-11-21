@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Главная
+description: Павел Кариков — маркетинговый консультант. Стратегический консалтинг, AI-трансформация и разработка AI-решений для бизнеса.
+---
+<p class="badge">Заглушка · этап 1 — текст главной готовится в этапе 2</p>
+
+<h1>Павел Кариков — маркетинговый консультант</h1>
+<p class="meta-muted">Позиционирование, проблемы клиентов, три направления, флагманский аудит, кейсы и CTA будут здесь. Драфт-структура главной:</p>
+
+<h2>Три направления услуг</h2>
+<div class="cards">
+  {% for s in site.services %}
+  <article class="card">
+    <h3>{{ s.title }}{% if s.flagship %} · флагман{% endif %}</h3>
+    <p>{{ s.desc }}</p>
+    <a class="card-link" href="{{ s.url }}">Подробнее →</a>
+  </article>
+  {% endfor %}
+</div>
+
+<h2>Кейсы</h2>
+<p class="meta-muted">ConcordLife · ГК «Проект» · AI_sale · OfferDesk · ResumeScore — <a href="/kejsy/">страница кейсов</a>.</p>
+
+<h2>Статус сборки</h2>
+<ol class="approved">
+  <li>Главные тексты — этап 2</li>
+  <li>Флагманский аудит — <a href="/audit/">/audit/</a></li>
+  <li>Кейсы — 5 страниц, draft-версии на согласовании</li>
+</ol>

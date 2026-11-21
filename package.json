@@ -1,0 +1,14 @@
+{
+  "name": "marketing-ai-pk-11ty",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "marketing-ai-pk.ru — экспертный сайт услуг (Eleventy, деплой на Vercel)",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

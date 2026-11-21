@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+title: Кейсы
+description: "Практические кейсы Павла Карикова: ConcordLife, ГК «Проект», AI_sale, OfferDesk, ResumeScore."
+---
+<p class="badge">Заглушка · этап 1 — тексты кейсов на согласовании (этап 2)</p>
+
+<h1>Кейсы</h1>
+
+<div class="cards">
+  {% for c in collections.kejs | sort(false, false, "data.order") %}
+  <article class="card">
+    <h3>{{ c.data.client }}</h3>
+    <p>{{ c.data.summary }}</p>
+    <a class="card-link" href="{{ c.url }}">Открыть кейс →</a>
+  </article>
+  {% endfor %}
+</div>
