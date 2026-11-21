@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Кейс OfferDesk — Павел Кариков</title>
+  <link rel="canonical" href="https://www.marketing-ai-pk.ru/kejsy/offerdesk/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="marketing-ai-pk.ru">
+  <meta property="og:url" content="https://www.marketing-ai-pk.ru/kejsy/offerdesk/">
+  <meta property="og:title" content="Кейс OfferDesk — Павел Кариков">
+  <meta property="og:image" content="https://www.marketing-ai-pk.ru/assets/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(111690223, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/111690223" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script defer src="/assets/js/track.js"></script>
+  <script defer src="/assets/js/forms.js"></script>
+</head>
+<body data-metrica-id="111690223">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Павел Кариков
+        <span class="brand-sub">маркетинг · стратегия · AI</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/" >Главная</a>
+        <details class="nav-dropdown" id="nav-services">
+          <summary>Услуги <span aria-hidden="true">▾</span></summary>
+          <ul>
+            
+            <li><a href="/audit/" >
+              AI Marketing &amp; Sales Audit
+              <span>Флагманский аудит маркетинга, продаж и AI. 10 рабочих дней, 8 материалов, 90-дневная дорожная карта.</span>
+            </a></li>
+            
+            <li><a href="/strategiya/" >
+              Стратегический маркетинг
+              <span>Стратегия, позиционирование, продуктовая архитектура, каналы, аналитика, внешнее стратегическое управление.</span>
+            </a></li>
+            
+            <li><a href="/ai-transformatsiya/" >
+              AI-трансформация бизнеса
+              <span>Диагностика процессов, точки автоматизации, AI-стратегия, внедрение в маркетинг, продажи и операционку.</span>
+            </a></li>
+            
+            <li><a href="/ai-resheniya/" >
+              Разработка и внедрение AI-решений
+              <span>AI-ассистенты, агенты, RAG-системы, чат-боты, интеграции и автоматизация под конкретные бизнес-задачи.</span>
+            </a></li>
+            
+          </ul>
+        </details>
+        <a href="/kejsy/" aria-current="page">Кейсы</a>
+        <a href="/obo-mne/" >Обо мне</a>
+        <a href="/kontakty/" >Контакты</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="/audit/">Заказать AI Marketing &amp; Sales Audit</a>
+        <a class="btn btn-ghost" href="/kontakty/">Обсудить задачу</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <p class="badge">Draft · текст и показатели на согласовании перед публикацией</p>
+<h1>OfferDesk: система подготовки коммерческих предложений</h1>
+<section class="section">
+  <h2>Задача</h2>
+  <p>
+    Автоматизировать подготовку коммерческих предложений в загородном строительстве,
+    не автоматизируя ошибки. Типовая проблема отдела продаж: после звонка менеджер теряет
+    часть данных, переносит их в CRM вручную, и разные менеджеры собирают сведения по-разному.
+  </p>
+  <p>
+    Поэтому OfferDesk построен не как «генератор документов», а как рабочее место менеджера:
+    структурирует разговор, проверяет полноту данных и только потом разрешает готовить КП.
+  </p>
+</section>
+<section class="section">
+  <h2>Моя роль</h2>
+  <p>
+    Автор бизнес-концепции, продуктовый аналитик и разработчик AI-прототипа. Самостоятельно:
+    постановка задачи, сценарии, эталонный протокол, промпты и работа с LLM, интерфейс,
+    интеграции, генерация PDF, тестирование.
+  </p>
+  <p class="meta-muted">
+    Статус: выпускной проект курса «Вайбкодинг. Профессия» (Zerocoder), защищён на отлично.
+    Авторский прототип, развёрнутый на сервере и подготовленный к демонстрации. Не коммерческое
+    внедрение и не результат ежедневной эксплуатации в реальном отделе продаж.
+  </p>
+</section>
+<section class="section">
+  <h2>Решение</h2>
+  <ol class="steps">
+    <li>
+      <h3>Основа — расшифровка телефонного разговора</h3>
+      <p>AI-модуль извлекает структурированные сведения из текста звонка и сопоставляет их с эталонным протоколом обязательных полей — вместо чат-бота, перегружающего клиента вопросами.</p>
+    </li>
+    <li>
+      <h3>Пороги полноты: система умеет отказываться</h3>
+      <p>≥ 80% — разрешён черновик КП; 50–79% — показываются недостающие данные и вопросы к клиенту; меньше 50% — возврат к полному опросу. Система отказывается генерировать КП на неполных данных — это защита качества, а не ограничение.</p>
+    </li>
+    <li>
+      <h3>Квалификация и эскалация</h3>
+      <p>Грейд лида A/B/C по заданным правилам, анализ возражений, конкурентов и тональности, определение ЛПР. Рискованные ситуации передаются человеку — прототип не принимает решение сам.</p>
+    </li>
+    <li>
+      <h3>Данные и отказоустойчивость</h3>
+      <p>Персональные данные маскируются перед отправкой в LLM (снижение объёма ПДн у провайдера — не юридическое подтверждение полного соответствия требованиям законодательства о ПДн). Если AI-модель недоступна, работает резервный разбор по правилам. Интеграции с Bitrix24, email и Telegram — в архитектуре.</p>
+    </li>
+    <li>
+      <h3>Финальное слово — за менеджером</h3>
+      <p>Черновик КП формируется системой, но отправить можно только утверждённый менеджером документ.</p>
+    </li>
+  </ol>
+</section>
+<section class="section">
+  <h2>Результат</h2>
+  <ul class="check-list">
+    <li><strong>Точность LLM-разбора 93,3%</strong> (14 из 15) — результат тестирования на демонстрационном наборе из 15 реальных расшифровок, а не точность обработки реального потока коммерческих заявок (у парсера по правилам — 53,3%; полнота извлечения бюджета выросла с 0,00 до 1,00).</li>
+    <li><strong>88 автоматизированных тестов</strong> в репозитории проекта.</li>
+    <li>Прототип показан представителям строительных компаний, идёт обсуждение пилота.</li>
+  </ul>
+  <p class="meta-muted">
+    Границы результата: выборка из 15 разговоров ограничена и не заменяет масштабную валидацию.
+    Метрики на скриншотах дашборда — демонстрационная база данных, их нельзя интерпретировать
+    как конверсию действующего отдела продаж. Экономия «с двух часов до 30 минут» — расчётная
+    гипотеза, а не подтверждённый бизнес-эффект: для подтверждения нужны пилотные замеры
+    на реальном потоке.
+  </p>
+</section>
+<section class="section">
+  <h2>Бизнес-вывод</h2>
+  <p>
+    Главная идея кейса — AI-система, которая умеет вежливо сказать «данных недостаточно»,
+    работает лучше системы, которая генерирует всё подряд. Проверка на реальных расшифровках
+    показала работоспособность подхода; следующий этап — пилот в строительной компании
+    с замерами на реальном потоке звонков.
+  </p>
+  <p><a class="card-link" href="/ai-resheniya/">Подход к AI-решениям: от экономики к прототипу →</a></p>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Павел Кариков — маркетинговый консультант</p>
+      <p>
+        <a href="mailto:pkarikov@yandex.ru">pkarikov@yandex.ru</a> ·
+        <a href="https://t.me/AIPavel64_bot">Telegram-бот AIPavel64_bot</a>
+      </p>
+      <p>© 2026 Павел Кариков · <a href="https://www.marketing-ai-pk.ru">https://www.marketing-ai-pk.ru</a></p>
+      <p class="draft-note">Черновик новой сборки (этап 4, тех-блок). Production не обновляется.</p>
+    </div>
+  </footer>
+
+  <script defer>
+    // Dropdown «Услуги»: закрытие по клику вне и по Escape
+    (function () {
+      var dd = document.getElementById('nav-services');
+      if (!dd) return;
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) dd.removeAttribute('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dd.removeAttribute('open');
+      });
+    })();
+  </script>
+</body>
+</html>

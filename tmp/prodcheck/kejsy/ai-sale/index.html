@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Кейс AI_sale — Павел Кариков</title>
+  <link rel="canonical" href="https://www.marketing-ai-pk.ru/kejsy/ai-sale/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="marketing-ai-pk.ru">
+  <meta property="og:url" content="https://www.marketing-ai-pk.ru/kejsy/ai-sale/">
+  <meta property="og:title" content="Кейс AI_sale — Павел Кариков">
+  <meta property="og:image" content="https://www.marketing-ai-pk.ru/assets/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(111690223, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/111690223" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script defer src="/assets/js/track.js"></script>
+  <script defer src="/assets/js/forms.js"></script>
+</head>
+<body data-metrica-id="111690223">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Павел Кариков
+        <span class="brand-sub">маркетинг · стратегия · AI</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/" >Главная</a>
+        <details class="nav-dropdown" id="nav-services">
+          <summary>Услуги <span aria-hidden="true">▾</span></summary>
+          <ul>
+            
+            <li><a href="/audit/" >
+              AI Marketing &amp; Sales Audit
+              <span>Флагманский аудит маркетинга, продаж и AI. 10 рабочих дней, 8 материалов, 90-дневная дорожная карта.</span>
+            </a></li>
+            
+            <li><a href="/strategiya/" >
+              Стратегический маркетинг
+              <span>Стратегия, позиционирование, продуктовая архитектура, каналы, аналитика, внешнее стратегическое управление.</span>
+            </a></li>
+            
+            <li><a href="/ai-transformatsiya/" >
+              AI-трансформация бизнеса
+              <span>Диагностика процессов, точки автоматизации, AI-стратегия, внедрение в маркетинг, продажи и операционку.</span>
+            </a></li>
+            
+            <li><a href="/ai-resheniya/" >
+              Разработка и внедрение AI-решений
+              <span>AI-ассистенты, агенты, RAG-системы, чат-боты, интеграции и автоматизация под конкретные бизнес-задачи.</span>
+            </a></li>
+            
+          </ul>
+        </details>
+        <a href="/kejsy/" aria-current="page">Кейсы</a>
+        <a href="/obo-mne/" >Обо мне</a>
+        <a href="/kontakty/" >Контакты</a>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-primary" href="/audit/">Заказать AI Marketing &amp; Sales Audit</a>
+        <a class="btn btn-ghost" href="/kontakty/">Обсудить задачу</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main container">
+    <p class="badge">Draft · текст и показатели на согласовании перед публикацией</p>
+<h1>AI_sale: AI-консультант квалификации лидов</h1>
+<section class="section">
+  <h2>Задача</h2>
+  <p>
+    Консультант для строительной компании, который работает с посетителями сайта так же,
+    как грамотный менеджер: отвечает на вопросы об услугах по базе знаний компании,
+    уточняет параметры будущего дома (площадь, стадия строительства, тёплый контур, бюджет,
+    сроки), оценивает готовность лида (hot / warm / cold), собирает заявку и передаёт её менеджеру.
+  </p>
+</section>
+<section class="section">
+  <h2>Моя роль</h2>
+  <p>
+    Авторский проект — выпускной проект курса «Промпт-инжиниринг 3.0» (184 акад. часа,
+    Zerocoder). Спроектирован и реализован самостоятельно: от анализа бизнес-процесса
+    и архитектуры до RAG-контура, логики квалификации, интеграций, контейнеризации
+    и развёртывания на сервере.
+  </p>
+  <p class="meta-muted">
+    Статус: авторский учебный проект и демонстрационный MVP. Не коммерческое внедрение
+    и не результат работы в процессах компании.
+  </p>
+</section>
+<section class="section">
+  <h2>Решение</h2>
+  <ol class="steps">
+    <li>
+      <h3>Поиск по базе знаний (RAG)</h3>
+      <p>Ответы консультанта опираются на материалы компании: разбор содержимого страниц, PDF, DOCX и Markdown через embeddings и векторную базу (ChromaDB).</p>
+    </li>
+    <li>
+      <h3>Квалификация лида</h3>
+      <p>Уточняющие вопросы по параметрам заказа, оценка готовности hot/warm/cold, сохранение заявки и уведомление менеджера в Telegram.</p>
+    </li>
+    <li>
+      <h3>Голосовой контур</h3>
+      <p>Распознавание речи (Whisper) и озвучка ответов (OpenAI TTS) — диалог клиента в формате, привычном для продаж.</p>
+    </li>
+    <li>
+      <h3>Архитектура и развёртывание</h3>
+      <p>Backend на Python/FastAPI, frontend на React/TypeScript, LLM-провайдеры OpenAI и GigaChat, интеграции Telegram Bot API и Google Sheets, Docker, Nginx, VPS, HTTPS.</p>
+    </li>
+  </ol>
+</section>
+<section class="section">
+  <h2>Результат</h2>
+  <ul class="check-list">
+    <li><strong>Около 40 тестовых диалогов</strong> с синтетическими запросами, имитирующими потенциальных клиентов.</li>
+    <li>Отдельная проверка разных LLM-провайдеров: хороший результат показала, в частности, модель <strong>GigaChat</strong> — практически значимо для российского рынка.</li>
+    <li>Демо-версия развёрнута и работает: <a href="https://ai.pavelkarikoff.ru">ai.pavelkarikoff.ru</a>, исходный код открыт.</li>
+  </ul>
+  <p class="meta-muted">
+    Границы результата: тестирование подтверждает проверку основных сценариев MVP, но не является
+    статистически значимой оценкой качества на реальном потоке обращений. Проценты конверсии,
+    экономии времени и снижения затрат по итогам тестирования не заявляются.
+  </p>
+</section>
+<section class="section">
+  <h2>Бизнес-вывод</h2>
+  <p>
+    MVP не устанавливался на сайт компании и не интегрировался в рабочие процессы: собственник
+    отложил внедрение — при текущем трафике и бюджете на привлечение экономическая
+    целесообразность AI-консультанта не была очевидной. Это правильный управленческий вывод,
+    из которого следует главный принцип: <strong>AI-автоматизация не создаёт спрос сама по себе —
+    при малом потоке лидов эффект может не оправдать затраты</strong>.
+  </p>
+  <p>
+    Техническая часть показала, что такая архитектура работает на реальных данных отрасли.
+    Принцип «сначала экономика, потом внедрение» — то, с чем я работаю на проектах.
+  </p>
+  <p><a class="card-link" href="/ai-resheniya/">Как я подхожу к AI-решениям →</a></p>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Павел Кариков — маркетинговый консультант</p>
+      <p>
+        <a href="mailto:pkarikov@yandex.ru">pkarikov@yandex.ru</a> ·
+        <a href="https://t.me/AIPavel64_bot">Telegram-бот AIPavel64_bot</a>
+      </p>
+      <p>© 2026 Павел Кариков · <a href="https://www.marketing-ai-pk.ru">https://www.marketing-ai-pk.ru</a></p>
+      <p class="draft-note">Черновик новой сборки (этап 4, тех-блок). Production не обновляется.</p>
+    </div>
+  </footer>
+
+  <script defer>
+    // Dropdown «Услуги»: закрытие по клику вне и по Escape
+    (function () {
+      var dd = document.getElementById('nav-services');
+      if (!dd) return;
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) dd.removeAttribute('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') dd.removeAttribute('open');
+      });
+    })();
+  </script>
+</body>
+</html>
