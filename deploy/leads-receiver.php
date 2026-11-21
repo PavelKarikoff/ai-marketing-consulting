@@ -104,39 +104,45 @@ if (strlen($raw) > MAX_BODY_BYTES) {
 // ---------- Разбор входных данных: строго по Content-Type ----------
 
 $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
-if (str_contains($contentType, 'application/json')) {
+// Точный MIME: всё до первого ";", в нижнем регистре — без «свободных» вхождений
+$mime = strtolower(trim(explode(';', $contentType, 2)[0]));
+if ($mime === 'application/json') {
     $decoded = json_decode($raw, true);
     if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
         respond(false, 'Некорректный формат запроса', 400);
     }
     $data = $decoded;
-} elseif (str_contains($contentType, 'multipart/form-data')
-       || str_contains($contentType, 'application/x-www-form-urlencoded')) {
+} elseif ($mime === 'multipart/form-data' || $mime === 'application/x-www-form-urlencoded') {
     $data = $_POST;
 } else {
     respond(false, 'Неподдерживаемый формат запроса', 415);
 }
 
-/** Однострочная санитизация: без тегов, NUL и переносов, с лимитом длины. */
+/** Однострочная санитизация: только скалярные значения, без тегов, NUL и переносов. */
 $cleanLine = static function (string $key, int $maxLen): string {
-    $v = trim((string)($GLOBALS['data'][$key] ?? ''));
+    $rawVal = $GLOBALS['data'][$key] ?? '';
+    if (!is_scalar($rawVal)) { return ''; } // массивы (name[]=…) и прочее — игнорируем
+    $v = trim((string)$rawVal);
     $v = str_replace(["\0"], '', $v);
     $v = strip_tags($v);
     $v = preg_replace('/[\r\n\x00]+/u', ' ', $v);
     return mb_substr(trim($v), 0, $maxLen);
 };
 
-/** Многострочный текст обращения: без тегов и NUL; переносы сохраняются —
- *  поле используется только в JSONL (JSON экранирует) и в теле письма, не в заголовках. */
+/** Многострочный текст обращения: только скалярные значения, без тегов и NUL; переносы
+ *  сохраняются — поле используется только в JSONL (JSON экранирует) и теле письма. */
 $cleanText = static function (string $key, int $maxLen): string {
-    $v = trim((string)($GLOBALS['data'][$key] ?? ''));
+    $rawVal = $GLOBALS['data'][$key] ?? '';
+    if (!is_scalar($rawVal)) { return ''; }
+    $v = trim((string)$rawVal);
     $v = str_replace(["\0"], '', $v);
     return mb_substr(strip_tags($v), 0, $maxLen);
 };
 
 $subject = $cleanLine('subject', 150) ?: 'Обращение с сайта marketing-ai-pk.ru';
 $page    = $cleanLine('page', 200);
-$botcheck = trim((string)($data['botcheck'] ?? ''));
+$botcheckRaw = $data['botcheck'] ?? '';
+$botcheck = trim(is_scalar($botcheckRaw) ? (string)$botcheckRaw : '');
 
 $ip = trim(substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45));
 $ua = mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300);
@@ -174,11 +180,21 @@ if ($leadReal === $docReal || str_starts_with($leadReal, $docReal . '/')) {
 if (!is_writable($leadReal)) {
     respond_storage('каталог данных недоступен для записи');
 }
-// Права: только владелец (0700). Проверка именно отсутствия групповых и прочих прав.
-$mode = fileperms($leadReal) & 0777;
+// Права: только владелец (0700). fileperms() может вернуть false — тогда отказ.
+$perms = fileperms($leadReal);
+if ($perms === false) {
+    respond_storage('не удалось прочитать права каталога данных');
+}
+$mode = $perms & 0777;
 if (($mode & 0077) !== 0) {
-    @chmod($leadReal, 0700);
-    $mode = fileperms($leadReal) & 0777;
+    if (!@chmod($leadReal, 0700)) {
+        respond_storage('не удалось выставить права каталога данных');
+    }
+    $perms = fileperms($leadReal);
+    if ($perms === false) {
+        respond_storage('не удалось перепроверить права каталога данных');
+    }
+    $mode = $perms & 0777;
     if (($mode & 0077) !== 0) {
         respond_storage('недопустимые права на каталог данных');
     }
@@ -196,7 +212,9 @@ if (!flock($fh, LOCK_EX)) {
     fclose($fh);
     respond_storage('не удалось заблокировать счётчик лимитов');
 }
-$rateRaw = json_decode((string)stream_get_contents($fh));
+// ВАЖНО: второй аргумент true — элементы JSON-массива должны приходить PHP-массивами,
+// а не stdClass (иначе фильтр is_array() отбрасывает всё и лимит не срабатывает)
+$rateRaw = json_decode((string)stream_get_contents($fh), true);
 $rate = is_array($rateRaw) ? $rateRaw : [];
 // Элементы файла счётчика фильтруем без строгой типизации параметра: файл может быть повреждён
 $recent = [];
@@ -258,7 +276,8 @@ foreach ($required as $label => $value) {
     if ($value === '') {
         respond(false, 'Заполните обязательные поля.');
     }
-    if (preg_match('/[a-zA-Zа-яА-Я0-9]/u', $value) !== 1) {
+    // Unicode-буквы/цифры: \p{L}\p{N} покрывает «ё», диакритику и прочие алфавиты
+    if (preg_match('/[\p{L}\p{N}]/u', $value) !== 1) {
         respond(false, 'В поле «' . $label . '» нет содержательных символов.');
     }
 }
