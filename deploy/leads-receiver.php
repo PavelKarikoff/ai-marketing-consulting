@@ -83,6 +83,8 @@ $contact  = $clean('contact', 160);
 $company  = $clean('company', 200);
 $task     = $clean('task', 2000);
 $subject  = $clean('subject', 150) ?: 'Обращение с сайта marketing-ai-pk.ru';
+// Защита от инъекции заголовков письма: Subject идёт в заголовок mail() — CR/LF там запрещены
+$subject  = preg_replace('/[\r\n\x00]+/u', ' ', $subject);
 $page     = $clean('page', 200);
 $consent  = (bool)($data['consent'] ?? false);
 $botcheck = trim((string)($data['botcheck'] ?? ''));
@@ -138,6 +140,10 @@ $record = [
 ];
 
 $locked = @file_put_contents($leadFile, json_encode($record, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+if ($locked !== false) {
+    // Каталог создаётся 0740; файл — без доступа на чтение посторонним
+    @chmod($leadFile, 0640);
+}
 if ($locked === false) {
     error_log('leads-receiver: не удалось записать ' . $leadFile);
     respond(false, 'Не удалось принять обращение. Напишите напрямую на pkarikov@yandex.ru.');
