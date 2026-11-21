@@ -73,8 +73,7 @@
 
   <main class="page-main container">
     
-<!-- ЭТАП 2 (draft): форма — визуальный каркас, подключение к Web3Forms с subject
-     и подтверждением отправки — ЭТАП 4. Пока форма не отправляется. -->
+<!-- Форма: собственный приёмник на хостинге в РФ (Timeweb, pavelkarikoff.ru/api), endpoint из env FORM_RECEIVER_URL -->
 
 <section class="hero">
   <h1>Обсудим вашу задачу</h1>
@@ -86,10 +85,9 @@
 
 <section class="section">
   <h2>Напишите о задаче</h2>
-<form class="lead-form" data-web3forms method="post" novalidate>
-  <input type="hidden" name="access_key" value="56c2c47d-4182-4616-8426-e59dfcc9729d">
+<form class="lead-form" data-web3forms data-endpoint="https://www.pavelkarikoff.ru/api/leads-receiver.php" method="post" novalidate>
   <input type="hidden" name="subject" value="Обращение с сайта marketing-ai-pk.ru">
-  <input type="hidden" name="from_name" value="marketing-ai-pk.ru">
+  <input type="hidden" name="page" value="/kontakty/">
   <input type="checkbox" name="botcheck" aria-hidden="true" tabindex="-1" style="display:none">
 
   <div class="form-row">
@@ -104,11 +102,41 @@
     <label for="form-task">О задаче *</label>
     <textarea id="form-task" name="task" rows="4" placeholder="2–4 строки: какой процесс или задача, что уже пробовали, что важно получить" required></textarea>
   </div>
-
-  <label class="form-consent">
-    <input type="checkbox" name="consent" required>
-    Согласен на обработку моих персональных данных для получения ответа на обращение
-  </label>
+  <div class="consent-block">
+    <label class="form-consent">
+      <input type="checkbox" name="consent" required>
+      Даю согласие на обработку моих персональных данных на условиях текста согласия ниже
+    </label>
+    <details class="form-consent-details">
+      <summary>Согласие на обработку персональных данных (полный текст)</summary>
+      <div class="consent-text">
+        <p>
+          Нажимая кнопку отправки формы, я даю согласие ИП Карикову Павлу Васильевичу
+          (оператору персональных данных) на обработку указанных в форме персональных
+          данных: имя, контакт для связи (телефон, Telegram или e-mail), название
+          компании, текст обращения, а также технических сведений, сопровождающих
+          передачу формы (включая IP-адрес).
+        </p>
+        <p>
+          Цели обработки: получение и обработка обращения, подготовка ответа,
+          согласование консультации или условий работы.
+        </p>
+        <p>
+          Обращение принимается и первично хранится на хостинге в Российской Федерации
+          (инфраструктура Timeweb, дата-центр в РФ) в виде записи за пределами публичной
+          директории сайта; уведомление о заявке направляется на почтовый ящик оператора
+          (Яндекс.Почта).
+        </p>
+        <p>
+          Согласие действует до его отзыва; уничтожение данных — не более 30 дней после
+          достижения цели обработки или отзыва согласия, если отсутствуют иные законные
+          основания для продолжения обработки. Отзыв согласия — письмом на
+          pkarikov@yandex.ru с пометкой «Отзыв согласия на обработку персональных данных».
+          Подробности обработки — в <a href="/politika/">Политике конфиденциальности</a>.
+        </p>
+      </div>
+    </details>
+  </div>
 
   <p class="form-error" hidden role="alert"></p>
   <p class="form-success" hidden role="status">Заявка отправлена. Ответ приходит в течение рабочего дня — по вашему контакту.</p>
@@ -162,7 +190,8 @@
         <a href="https://t.me/AIPavel64_bot">Telegram-бот AIPavel64_bot</a>
       </p>
       <p>© 2026 Павел Кариков · <a href="https://www.marketing-ai-pk.ru">https://www.marketing-ai-pk.ru</a></p>
-      <p class="draft-note">Черновик новой сборки (этап 4, тех-блок). Production не обновляется.</p>
+      <p><a href="/politika/">Политика конфиденциальности</a></p>
+      <p class="draft-note">Сборка: этапы 0–4 закрыты, идёт приёмка. Production не обновляется.</p>
     </div>
   </footer>
 
