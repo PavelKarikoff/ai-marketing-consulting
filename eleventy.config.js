@@ -1,6 +1,14 @@
 export default function (eleventyConfig) {
-  // Ассеты копируются как есть (css/js/фото)
+  // Ассеты копируются как есть (css/js/фото/шрифты)
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+
+  // --- Секреты и флаги окружения (читаются на СБОРКЕ из .env, не попадают в git) ---
+  eleventyConfig.addGlobalData("web3formsKey", () => process.env.WEB3FORMS_ACCESS_KEY || "");
+  eleventyConfig.addGlobalData("metricaId", () => process.env.YANDEX_METRICA_ID || "");
+  eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString().slice(0, 10));
+
+  // VERCEL_ENV задаёт Vercel: "production" | "preview" | undefined (локальная сборка)
+  eleventyConfig.addGlobalData("isProd", () => process.env.VERCEL_ENV === "production");
 
   return {
     dir: {

@@ -1,0 +1,36 @@
+{#- Форма Web3Forms. Переменные перед include: formSubject (строка), withCompany (bool), buttonLabel (строка) #}
+<form class="lead-form" data-web3forms method="post" novalidate>
+  <input type="hidden" name="access_key" value="{{ web3formsKey }}">
+  <input type="hidden" name="subject" value="{{ formSubject }}">
+  <input type="hidden" name="from_name" value="marketing-ai-pk.ru">
+  <input type="checkbox" name="botcheck" aria-hidden="true" tabindex="-1" style="display:none">
+
+  <div class="form-row">
+    <label for="form-name">Ваше имя *</label>
+    <input id="form-name" name="name" type="text" placeholder="Имя" autocomplete="name" required>
+  </div>
+  <div class="form-row">
+    <label for="form-contact">Контакт для связи *</label>
+    <input id="form-contact" name="contact" type="text" placeholder="Телефон, Telegram или e-mail" required>
+  </div>
+  {%- if withCompany %}
+  <div class="form-row">
+    <label for="form-company">Компания</label>
+    <input id="form-company" name="company" type="text" placeholder="Название компании (необязательно)">
+  </div>
+  {%- endif %}
+  <div class="form-row">
+    <label for="form-task">О задаче *</label>
+    <textarea id="form-task" name="task" rows="4" placeholder="2–4 строки: какой процесс или задача, что уже пробовали, что важно получить" required></textarea>
+  </div>
+
+  <label class="form-consent">
+    <input type="checkbox" name="consent" required>
+    Согласен на обработку моих персональных данных для получения ответа на обращение
+  </label>
+
+  <p class="form-error" hidden role="alert"></p>
+  <p class="form-success" hidden role="status">Заявка отправлена. Ответ приходит в течение рабочего дня — по вашему контакту.</p>
+
+  <button class="btn btn-primary btn-lg" type="submit">{{ buttonLabel or "Отправить обращение" }}</button>
+</form>

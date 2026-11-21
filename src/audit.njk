@@ -127,13 +127,13 @@ description: "Флагманский аудит маркетинга, прода
 </section>
 
 <section class="section cta-band">
-  <h2>Начнём с картины в целом</h2>
+  <h2>Заявка на AI Marketing &amp; Sales Audit</h2>
   <p class="section-lead">
-    Прямо сейчас заявка принимается в Telegram и на почту — короткая форма на странице контактов
-    заменит этот маршрут в ближайшем обновлении.
+    Заполните три поля — вернусь с уточняющими вопросами и планом старта.
+    Первичный разговор не накладывает обязательств.
   </p>
-  <p>
-    <a class="btn btn-primary" href="{{ site.cta.secondary.url }}">Заказать аудит</a>
-    <a class="btn btn-ghost" href="{{ site.contacts.telegram }}">{{ site.contacts.telegramLabel }}</a>
-  </p>
+  {%- set formSubject = "Заявка на AI Marketing & Sales Audit" %}
+  {%- set withCompany = true %}
+  {%- set buttonLabel = "Отправить заявку" %}
+  {%- include "partials/lead-form.njk" %}
 </section>
