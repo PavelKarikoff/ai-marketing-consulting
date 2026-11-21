@@ -1,8 +1,8 @@
-{#- Форма Web3Forms. Переменные перед include: formSubject (строка), withCompany (bool), buttonLabel (строка) #}
-<form class="lead-form" data-web3forms method="post" novalidate>
-  <input type="hidden" name="access_key" value="{{ web3formsKey }}">
+{#- Форма: собственный приёмник на хостинге в РФ. Переменные перед include:
+    formSubject (строка), withCompany (bool), buttonLabel (строка) #}
+<form class="lead-form" data-web3forms data-endpoint="{{ receiverUrl }}" method="post" novalidate>
   <input type="hidden" name="subject" value="{{ formSubject }}">
-  <input type="hidden" name="from_name" value="marketing-ai-pk.ru">
+  <input type="hidden" name="page" value="{{ page.url }}">
   <input type="checkbox" name="botcheck" aria-hidden="true" tabindex="-1" style="display:none">
 
   <div class="form-row">
@@ -45,8 +45,10 @@
           согласование консультации или условий работы.
         </p>
         <p>
-          Передача осуществляется через сервис Web3Forms, инфраструктура которого
-          может располагаться за пределами Российской Федерации.
+          Передача осуществляется через сервис Web3Forms: его инфраструктура может
+          располагаться за пределами Российской Федерации, а отправки могут храниться
+          в инфраструктуре сервиса до трёх лет (срок хранения может быть изменён
+          в настройках кабинета оператора).
         </p>
         <p>
           Согласие действует до его отзыва; уничтожение данных — не более 30 дней после

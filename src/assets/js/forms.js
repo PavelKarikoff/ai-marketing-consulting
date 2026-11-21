@@ -1,5 +1,6 @@
-// Формы Web3Forms: валидация, honeypot, защита от двойной отправки,
-// цель form_submit — ТОЛЬКО после подтверждённого успешного ответа.
+// Формы: отправка на собственный приёмник на хостинге в РФ (Timeweb, pavelkarikoff.ru).
+// Endpoint задаётся на сборке в FORM_RECEIVER_URL. Валидация, honeypot,
+// защита от двойной отправки; цель form_submit — только после подтверждённого success.
 (function () {
   'use strict';
 
@@ -8,6 +9,7 @@
     var btnLabel = btn ? btn.textContent : '';
     var errBox = form.querySelector('.form-error');
     var okBox = form.querySelector('.form-success');
+    var endpoint = form.dataset.endpoint || '';
 
     function show(el) { if (el) el.hidden = false; }
     function hide(el) { if (el) el.hidden = true; }
@@ -15,11 +17,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      // honeypot: человек его видеть не может, бот может проставить
+      // honeypot: человек его не видит, бот может проставить
       var hp = form.querySelector('[name="botcheck"]');
       if (hp && hp.checked) return;
 
-      // Валидация: заполняемость обязательных полей
+      // Валидация обязательных полей
       var valid = true;
       form.querySelectorAll('[required]').forEach(function (f) {
         var bad = f.type === 'checkbox' ? !f.checked : !String(f.value).trim();
@@ -32,9 +34,8 @@
         return;
       }
 
-      var keyInput = form.querySelector('[name="access_key"]');
-      if (!keyInput || !keyInput.value) {
-        if (errBox) errBox.textContent = 'Форма ещё не подключена: ключ отправки не настроен. Напишите напрямую — контакты выше.';
+      if (!endpoint) {
+        if (errBox) errBox.textContent = 'Форма ещё не подключена: приёмник не настроен. Напишите напрямую — контакты выше.';
         show(errBox); hide(okBox);
         return;
       }
@@ -44,14 +45,9 @@
       btn.disabled = true;
       btn.textContent = 'Отправляем…';
 
-      var payload = {};
-      new FormData(form).forEach(function (v, k) { payload[k] = v; });
+      var fd = new FormData(form);
 
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      })
+      fetch(endpoint, { method: 'POST', body: fd })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (data && data.success) {
@@ -61,11 +57,11 @@
             btn.hidden = true;
             if (typeof window.mapiGoal === 'function') window.mapiGoal('form_submit');
           } else {
-            fail('Не удалось отправить: ' + ((data && data.message) || 'ошибка сервиса') + '. Напишите напрямую — контакты выше.');
+            fail((data && data.message) || 'Не удалось отправить обращение.');
           }
         })
         .catch(function () {
-          fail('Сеть недоступна или сервис не отвечает. Напишите напрямую — контакты выше.');
+          fail('Сеть недоступна или приёмник не отвечает. Напишите напрямую — контакты выше.');
         });
 
       function fail(msg) {
