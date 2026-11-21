@@ -132,6 +132,11 @@ if (mb_strlen($contact) < 5) {
 // ---------- Каталог первичного хранения: только вне webroot, без fallback ----------
 
 $LEADS_DIR = dirname(__DIR__, 2) . '/leads-data';
+// Жёсткая гарантия: каталог данных не внутри DOCUMENT_ROOT (при любой структуре хостинга)
+$docRoot = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+if ($docRoot !== '' && str_starts_with($LEADS_DIR, $docRoot)) {
+    respond_storage('каталог данных оказался внутри публичного корня');
+}
 if (!is_dir($LEADS_DIR) && !@mkdir($LEADS_DIR, 0740, true) && !is_dir($LEADS_DIR)) {
     respond_storage('не удалось создать каталог данных');
 }
@@ -174,10 +179,13 @@ $rate[] = ['t' => $now, 'ip' => $ip];
 $rateJson = json_encode($rate) ?: '[]';
 ftruncate($fh, 0);
 rewind($fh);
-fwrite($fh, $rateJson);
-fflush($fh);
+$wrote = fwrite($fh, $rateJson);
+$flushed = fflush($fh);
 flock($fh, LOCK_UN);
 fclose($fh);
+if ($wrote === false || $flushed === false) {
+    respond_storage('не удалось обновить счётчик лимитов');
+}
 
 // ---------- Первичная запись: JSONL вне webroot ----------
 
@@ -197,11 +205,17 @@ $record = [
     'ua'              => $ua,
 ];
 
-$locked = @file_put_contents($leadFile, json_encode($record, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
-if ($locked === false) {
-    respond_storage('не удалось записать обращение');
+$leadJson = json_encode($record, JSON_UNESCAPED_UNICODE) . "\n";
+$locked = @file_put_contents($leadFile, $leadJson, FILE_APPEND | LOCK_EX);
+if ($locked === false || $locked !== strlen($leadJson)) {
+    // частичная запись возможна только при сбое диска — обращение не теряется молча
+    respond_storage('не удалось записать обращение (или записана не полностью)');
 }
-@chmod($leadFile, 0640); // чтение посторонними недопустимо
+// Чтение посторонними недопустимо. Каталог 0740 уже отсекает доступ (нет x-бита),
+// chmod файла — второй рубеж; сбой фиксируем в лог, приём не отменяем.
+if (!@chmod($leadFile, 0640)) {
+    error_log('leads-receiver: chmod записи не удался');
+}
 
 // ---------- Уведомление оператору ----------
 
