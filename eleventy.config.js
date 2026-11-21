@@ -8,6 +8,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("web3formsKey", () => process.env.WEB3FORMS_ACCESS_KEY || "");
   eleventyConfig.addGlobalData("metricaId", () => process.env.YANDEX_METRICA_ID || "");
   eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString().slice(0, 10));
+  eleventyConfig.addGlobalData("receiverUrl", () => process.env.FORM_RECEIVER_URL || "");
 
   // VERCEL_ENV задаёт Vercel: "production" | "preview" | undefined (локальная сборка)
   eleventyConfig.addGlobalData("isProd", () => process.env.VERCEL_ENV === "production");
