@@ -60,7 +60,8 @@
         <a href="/kontakty/" {% if page.url == '/kontakty/' %}aria-current="page"{% endif %}>Контакты</a>
       </nav>
       <div class="header-cta">
-        <a class="btn btn-primary" href="{{ site.cta.primary.url }}">{{ site.cta.primary.label }}</a>
+        {#- На странице аудита primary ведёт к форме этой страницы; на остальных — к странице аудита #}
+        <a class="btn btn-primary" href="{{ site.cta.primary.url if page.url != "/audit/" else "/audit/#audit-form" }}">{{ site.cta.primary.label }}</a>
         <a class="btn btn-ghost" href="{{ site.cta.secondary.url }}">{{ site.cta.secondary.label }}</a>
       </div>
     </div>
@@ -79,7 +80,6 @@
       </p>
       <p>© 2026 Павел Кариков · <a href="{{ site.url }}">{{ site.url }}</a></p>
       <p><a href="/politika/">Политика конфиденциальности</a></p>
-      <p class="draft-note">Сборка: этапы 0–4 закрыты, идёт приёмка. Production не обновляется.</p>
     </div>
   </footer>
 

@@ -62,7 +62,7 @@
   </div>
 
   <p class="form-error" hidden role="alert"></p>
-  <p class="form-success" hidden role="status">Заявка отправлена. Ответ приходит в течение рабочего дня — по вашему контакту.</p>
+  <p class="form-success" hidden role="status">{{ successMessage or "Заявка отправлена. Ответ приходит в течение рабочего дня — по вашему контакту." }}</p>
 
   <button class="btn btn-primary btn-lg" type="submit">{{ buttonLabel or "Отправить обращение" }}</button>
 </form>
