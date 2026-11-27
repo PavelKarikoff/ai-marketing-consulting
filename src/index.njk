@@ -1,10 +1,9 @@
 ---
 layout: layouts/base.njk
-title: Маркетинг, продажи и AI — консультант Павел Кариков
-description: "Консултант по маркетингу, продажам и внедрению AI. Стратегический маркетинг, AI-трансформация бизнеса, разработка AI-решений. Флагманский продукт — AI Marketing & Sales Audit: 10 рабочих дней, 8 материалов, 90-дневная дорожная карта."
+title: Маркетинг, продажи и AI
+description: "Консультант по маркетингу, продажам и внедрению AI. Стратегический маркетинг, AI-трансформация бизнеса, разработка AI-решений. Флагманский продукт — AI Marketing & Sales Audit: 10 рабочих дней, 8 содержательных результатов, 90-дневная дорожная карта."
 ---
 
-<!-- ЭТАП 2 (draft на согласование): текст главной. Дизайн-оформление секций — этап 3. -->
 
 <section class="hero">
   <h1>Маркетинг, продажи и AI — как одна управляемая система</h1>
@@ -48,15 +47,8 @@ description: "Консултант по маркетингу, продажам �
   <h2>Три направления работы</h2>
   <p class="section-lead">Вход в любую из задач — через диагностику: сначала видим картину, потом делаем решения.</p>
   <div class="cards">
-    {% for s in site.services if not s.flagship %}
+    {% for s in site.services | rejectattr("flagship") %}
     <article class="card">
-      <h3>{{ s.title }}</h3>
-      <p>{{ s.desc }}</p>
-      <a class="card-link" href="{{ s.url }}">Подробнее →</a>
-    </article>
-    {% endfor %}
-    {% for s in site.services if s.flagship %}
-    <article class="card card-flagship">
       <h3>{{ s.title }}</h3>
       <p>{{ s.desc }}</p>
       <a class="card-link" href="{{ s.url }}">Подробнее →</a>
@@ -74,7 +66,7 @@ description: "Консултант по маркетингу, продажам �
   <ul class="pill-list">
     <li class="pill">10 рабочих дней</li>
     <li class="pill">150 000 ₽</li>
-    <li class="pill">8 итоговых материалов</li>
+    <li class="pill">8 содержательных результатов</li>
     <li class="pill">90-дневная дорожная карта</li>
   </ul>
   <p><a class="btn btn-primary" href="/audit/">Подробнее об аудите →</a></p>

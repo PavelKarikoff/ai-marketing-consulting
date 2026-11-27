@@ -244,6 +244,32 @@ code { font-size: 0.92em; background: var(--bg-soft); padding: 1px 5px; border-r
 /* --- Плашка-финал CTA --- */
 .cta-band { border-top: 1px solid var(--line); margin-top: var(--sec-y); padding-top: var(--sec-y); }
 
+/* --- Таблицы (календарь аудита и др.) --- */
+.table-scroll { overflow-x: auto; max-width: 46rem; }
+.data-table { border-collapse: collapse; width: 100%; min-width: 30rem; }
+.data-table th, .data-table td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 0.94rem;
+  vertical-align: top;
+}
+.data-table th { background: var(--bg-soft); font-weight: 650; }
+.data-table td:first-child { white-space: nowrap; color: var(--ink-soft); }
+
+/* Раздел «предмет анализа/проектирования» внутри карточки модуля */
+.card-subject {
+  margin-top: 0.7em;
+  padding-top: 0.7em;
+  border-top: 1px dashed var(--line);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.card-subject strong { display: block; margin-bottom: 0.2em; }
+
+/* Явный якорный скролл: форма заявки на странице аудита не прячется под шапку */
+:target { scroll-margin-top: 16px; }
+
 /* --- Форма --- */
 .lead-form { max-width: 34rem; display: grid; gap: 14px; margin-bottom: 2rem; }
 .form-row { display: grid; gap: 5px; }
