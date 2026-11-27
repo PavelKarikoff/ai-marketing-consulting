@@ -339,7 +339,7 @@ $headers = implode("\r\n", [
 ]);
 
 // Отказ отправки фиксируем фактом — без персональных данных
-$mailSent = @mail(MAIL_TO, $encodedSubject, $mailBody, $headers);
+$mailSent = @mail(MAIL_TO, $encodedSubject, $mailBody, $headers, '-fno-reply@pavelkarikoff.ru');
 if ($mailSent !== true) {
     error_log('leads-receiver: письмо не отправлено (заявка сохранена в JSONL)');
 }
