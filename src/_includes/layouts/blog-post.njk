@@ -7,18 +7,20 @@ author: "Павел Кариков"
   <span><a href="/">Главная</a></span><span><a href="/blog/">Блог</a></span><span>{{ title }}</span>
 </nav>
 
-<article class="article">
+<article class="article" itemscope itemtype="https://schema.org/Article">
   <header>
-    <h1>{{ title }}</h1>
+    <h1 itemprop="headline">{{ title }}</h1>
     {%- if date %}
     <p class="article-meta">
-      <time datetime="{{ page.date.toISOString().slice(0,10) }}">{{ page.date | dateRu }}</time>{% if author %} · <a href="/obo-mne/">{{ author }}</a>{% endif %}
+      <time itemprop="datePublished" datetime="{{ page.date.toISOString().slice(0,10) }}">{{ page.date | dateRu }}</time>{% if author %} · <span itemprop="author"><a href="/obo-mne/">{{ author }}</a></span>{% endif %}
     </p>
     {%- elif author %}
-    <p class="article-meta">{{ author }}</p>
+    <p class="article-meta"><span itemprop="author">{{ author }}</span></p>
     {%- endif %}
   </header>
+  <div itemprop="articleBody">
   {{ content | safe }}
+  </div>
   {%- if author %}
   <aside class="article-author">
     <p><a href="/obo-mne/">{{ author }}</a> — консультант по маркетингу, продажам
