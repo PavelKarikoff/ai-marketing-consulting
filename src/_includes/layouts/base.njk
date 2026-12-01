@@ -8,7 +8,7 @@
   {#- Preview и локальная сборка не индексируются #}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
-  <title>{{ title }} — Павел Кариков</title>
+  <title>{{ seoTitle | default(title) }} — Павел Кариков</title>
   {%- if description %}
   <meta name="description" content="{{ description }}">
   {%- endif %}
@@ -19,9 +19,12 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="marketing-ai-pk.ru">
   <meta property="og:url" content="{{ site.url }}{{ page.url if page.url != '/' else '' }}">
-  <meta property="og:title" content="{{ title }} — Павел Кариков">
+  <meta property="og:title" content="{{ seoTitle | default(title) }} — Павел Кариков">
   {%- if description %}<meta property="og:description" content="{{ description }}">{% endif %}
-  <meta property="og:image" content="{{ site.url }}/assets/images/og.jpg">
+  {#- og-изображение страницы: ogImage из frontmatter, иначе общесайтовая og.jpg #}
+  <meta property="og:image" content="{{ site.url }}{{ ogImage | default('/assets/images/og.jpg') }}">
+  <meta property="og:image:width" content="{{ ogImageWidth | default(1200) }}">
+  <meta property="og:image:height" content="{{ ogImageHeight | default(1200) }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   {#- Яндекс Метрика — только Production; Preview и локальная сборка не шлют события в боевой счётчик #}

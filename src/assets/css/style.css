@@ -380,3 +380,17 @@ code { font-size: 0.92em; background: var(--bg-soft); padding: 1px 5px; border-r
   vertical-align: top;
 }
 .article-table th { background: var(--bg-soft); font-weight: 650; }
+
+/* --- Карточка автора в конце статьи (шаблон блога) --- */
+.article-author {
+  border-top: 1px solid var(--line);
+  margin-top: 2.2em;
+  padding-top: 1.2em;
+}
+.article-author p {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  margin: 0 0 0.6em;
+  max-width: 46rem;
+}
+.article-author a { color: var(--accent); }

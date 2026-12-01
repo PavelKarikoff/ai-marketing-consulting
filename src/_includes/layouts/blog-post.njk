@@ -12,13 +12,22 @@ author: "Павел Кариков"
     <h1>{{ title }}</h1>
     {%- if date %}
     <p class="article-meta">
-      <time datetime="{{ page.date.toISOString().slice(0,10) }}">{{ page.date | dateRu }}</time>{% if author %} · {{ author }}{% endif %}
+      <time datetime="{{ page.date.toISOString().slice(0,10) }}">{{ page.date | dateRu }}</time>{% if author %} · <a href="/obo-mne/">{{ author }}</a>{% endif %}
     </p>
     {%- elif author %}
     <p class="article-meta">{{ author }}</p>
     {%- endif %}
   </header>
   {{ content | safe }}
+  {%- if author %}
+  <aside class="article-author">
+    <p><a href="/obo-mne/">{{ author }}</a> — консультант по маркетингу, продажам
+    и применению искусственного интеллекта в бизнесе.</p>
+    <p>Специализируется на диагностике и проектировании коммерческих систем
+    для компаний строительного и инженерного сектора.
+    <a href="/obo-mne/">Подробнее об опыте и проектах</a>.</p>
+  </aside>
+  {%- endif %}
 </article>
 
 <section class="section cta-band">
@@ -42,9 +51,14 @@ author: "Павел Кариков"
   "description": "{{ description }}",
   "url": "{{ site.url }}{{ page.url }}",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ site.url }}{{ page.url }}" },
-  "inLanguage": "ru",
-  "image": "{{ site.url }}/assets/images/og.jpg",
-  "author": { "@type": "Person", "name": "{{ author }}", "url": "{{ site.url }}/" }
+  "inLanguage": "ru-RU",
+  "image": "{{ site.url }}{{ ogImage | default('/assets/images/og.jpg') }}",
+  "author": { "@type": "Person", "name": "{{ author }}", "url": "{{ site.url }}/obo-mne/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Павел Кариков",
+    "url": "{{ site.url }}/"
+  }
   {%- if date %},
   "datePublished": "{{ page.date.toISOString().slice(0,10) }}",
   "dateModified": "{{ page.date.toISOString().slice(0,10) }}"
