@@ -15,6 +15,11 @@ description: "Практические статьи о маркетинге, п�
 <div class="cards">
   {%- for p in collections.blog %}
   <article class="card">
+    {%- if p.data.date %}
+    <p class="card-meta">
+      <time datetime="{{ p.date.toISOString().slice(0,10) }}">{{ p.date | dateRu }}</time>
+    </p>
+    {%- endif %}
     <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
     {%- if p.data.description %}
     <p>{{ p.data.description }}</p>

@@ -15,6 +15,7 @@
   <link rel="canonical" href="{{ site.url }}{{ page.url if page.url != '/' else '' }}">
   {#- Open Graph #}
   <meta property="og:type" content="{% if ogType %}{{ ogType }}{% else %}website{% endif %}">
+  {%- if ogType and date %}<meta property="article:published_time" content="{{ page.date.toISOString().slice(0,10) }}">{% endif %}
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="marketing-ai-pk.ru">
   <meta property="og:url" content="{{ site.url }}{{ page.url if page.url != '/' else '' }}">

@@ -13,6 +13,14 @@ export default function (eleventyConfig) {
   // VERCEL_ENV задаёт Vercel: "production" | "preview" | undefined (локальная сборка)
   eleventyConfig.addGlobalData("isProd", () => process.env.VERCEL_ENV === "production");
 
+  // Человекочитаемая дата публикаций блога (frontmatter `date`)
+  eleventyConfig.addFilter("dateRu", (date) => {
+    const d = date instanceof Date ? date : new Date(date);
+    const months = ["января","февраля","марта","апреля","мая","июня",
+      "июля","августа","сентября","октября","ноября","декабря"];
+    return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  });
+
   return {
     dir: {
       input: "src",

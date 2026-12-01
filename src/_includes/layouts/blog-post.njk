@@ -10,7 +10,11 @@ author: "Павел Кариков"
 <article class="article">
   <header>
     <h1>{{ title }}</h1>
-    {%- if author %}
+    {%- if date %}
+    <p class="article-meta">
+      <time datetime="{{ page.date.toISOString().slice(0,10) }}">{{ page.date | dateRu }}</time>{% if author %} · {{ author }}{% endif %}
+    </p>
+    {%- elif author %}
     <p class="article-meta">{{ author }}</p>
     {%- endif %}
   </header>
