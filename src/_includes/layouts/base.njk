@@ -14,7 +14,7 @@
   {%- endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url if page.url != '/' else '' }}">
   {#- Open Graph #}
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if ogType %}{{ ogType }}{% else %}website{% endif %}">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="marketing-ai-pk.ru">
   <meta property="og:url" content="{{ site.url }}{{ page.url if page.url != '/' else '' }}">
@@ -57,6 +57,7 @@
           </ul>
         </details>
         <a href="/kejsy/" {% if page.url.startsWith('/kejsy') %}aria-current="page"{% endif %}>Кейсы</a>
+        <a href="/blog/" {% if page.url.startsWith('/blog') %}aria-current="page"{% endif %}>Блог</a>
         <a href="/obo-mne/" {% if page.url == '/obo-mne/' %}aria-current="page"{% endif %}>Обо мне</a>
         <a href="/kontakty/" {% if page.url == '/kontakty/' %}aria-current="page"{% endif %}>Контакты</a>
       </nav>

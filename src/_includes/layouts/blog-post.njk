@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+ogType: article
+author: "Павел Кариков"
+---
+<nav class="breadcrumbs" aria-label="Вы здесь">
+  <span><a href="/">Главная</a></span><span><a href="/blog/">Блог</a></span><span>{{ title }}</span>
+</nav>
+
+<article class="article">
+  <header>
+    <h1>{{ title }}</h1>
+    {%- if author %}
+    <p class="article-meta">{{ author }}</p>
+    {%- endif %}
+  </header>
+  {{ content | safe }}
+</article>
+
+<section class="section cta-band">
+  <h2>AI Marketing &amp; Sales Audit</h2>
+  <p class="section-lead">
+    Диагностика коммерческой системы: маркетинг, продажи, данные и технологии.
+    По результатам — целевая модель коммерческой системы и дорожная карта на 90 дней.
+  </p>
+  {%- set formSubject = "Заявка на AI Marketing & Sales Audit (из блога)" %}
+  {%- set withCompany = true %}
+  {%- set buttonLabel = "Отправить заявку" %}
+  {%- set successMessage = "Заявка отправлена. Свяжусь с вами в ближайший рабочий день по указанному контакту." %}
+  {%- include "partials/lead-form.njk" %}
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ title }}",
+  "description": "{{ description }}",
+  "url": "{{ site.url }}{{ page.url }}",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ site.url }}{{ page.url }}" },
+  "inLanguage": "ru",
+  "image": "{{ site.url }}/assets/images/og.jpg",
+  "author": { "@type": "Person", "name": "{{ author }}", "url": "{{ site.url }}/" }
+  {%- if date %},
+  "datePublished": "{{ page.date.toISOString().slice(0,10) }}",
+  "dateModified": "{{ page.date.toISOString().slice(0,10) }}"
+  {%- endif %}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "{{ site.url }}/" },
+    { "@type": "ListItem", "position": 2, "name": "Блог", "item": "{{ site.url }}/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "{{ title }}" }
+  ]
+}
+</script>
