@@ -1,180 +1,179 @@
-# Marketing AI — Expert Consulting Website
+# Marketing AI — профессиональный сайт консалтинговой практики
 
-AI-assisted development case study | Eleventy | Vercel
+Кейс AI-assisted разработки | Eleventy | Vercel
 
-## Live project
+## Работающий проект
 
 **https://www.marketing-ai-pk.ru/**
 
-## Overview
+## Что это
 
-A production website for an independent marketing and AI consulting practice
-(strategy, sales, and AI implementation for mid-sized companies). The site
-presents services, case studies, and practical articles, and captures inbound
-consulting requests through a contact form with full server-side handling.
+Действующий в production сайт независимого консультанта по маркетингу,
+продажам и внедрению AI (стратегия, продажи и AI для среднего и крупного
+бизнеса). Сайт представляет услуги, кейсы и практические статьи и принимает
+обращения клиентов через форму с полноценной серверной обработкой.
 
-The business brief: replace a legacy website with a maintainable static
-site that works as a single source of truth for services and cases, converts
-visitors into qualified requests, collects consent-compliant leads, and tracks
-conversion events for analytics.
+Бизнес-задача: заменить устаревший сайт статическим сайтом с понятной
+архитектурой и поддерживаемым кодом — единым источником правды по услугам
+и кейсам, который превращает посетителей в квалифицированные обращения,
+собирает согласия по 152-ФЗ и отслеживает конверсионные события.
 
-The project was built as a close human + AI collaboration: the human defined
-the business goals, information architecture, and every text, and reviewed and
-approved all releases; the AI-assisted workflow handled implementation —
-templates, styling, JavaScript, build configuration, form handling, and
-release verification.
+Проект выполнен в тесном сотрудничестве человека и AI: человек формулировал
+бизнес-цели, проектировал структуру сайта и правил каждый текст, а также
+согласовывал каждый релиз; реализация — шаблоны, стили, JavaScript,
+конфигурация сборки, обработка форм и предрелизные проверки — выполнялась
+с AI-ассистированием.
 
-## Project scope
+## Объём проекта
 
-Implemented and running in production:
+Реализовано и работает в production:
 
-- Multi-page expert website (16 public pages and one domain
-  verification file): main page, 4 service pages
-  (including the flagship audit offering), 5 case-study pages, blog with
-  an article index and a long-form post, about and contact pages, and a
-  privacy policy page. Five case-study pages are live in production with
-  editorial draft status.
-- Responsive interface with a shared design system (layout, header
-  navigation with a services dropdown, card grids, pill lists).
-- Blog with structured data: `schema.org/Article` microdata and JSON-LD
-  metadata.
-- Contact forms with client-side validation, honeypot protection, and
-  consent handling.
-- Custom PHP form endpoint hosted separately from the static site:
-  server-side validation, spam protection, request throttling, and dual
-  delivery of each request (persistent record + email notification).
-- Analytics: Yandex Metrica loaded only in production. CTA and
-  contact-link clicks are tracked; the form submission goal fires only
-  after a confirmed successful submission.
-- SEO: generated `sitemap.xml`, environment-aware `robots.txt`
-  (open in production, closed on previews), canonical URLs, per-page
-  meta descriptions, `schema.org` structured data, and a domain
-  verification file.
-- Deployment split: `production` branch builds the production site;
-  other branches get preview deployments that are excluded from
-  indexing and from analytics.
+- Многостраничный экспертный сайт (16 публичных страниц и один файл
+  подтверждения владения доменом): главная, 4 страницы услуг
+  (включая флагманский аудит), 5 страниц кейсов, блог со списком статей
+  и лонгридом, страницы «Обо мне», «Контакты» и политика конфиденциальности.
+- **Статус кейсов: пять страниц кейсов живут в production, но остаются
+  редакционными черновиками.**
+- Адаптивный интерфейс с общей дизайн-системой (layout, шапка с выпадающим
+  меню «Услуги», сетки карточек, pill-списки).
+- Блог со структурированными данными: микроразметка `schema.org/Article`
+  и JSON-LD-метаданные.
+- Формы обратной связи: клиентская валидация, honeypot-защита,
+  обработка согласия.
+- Собственный PHP-эндпоинт для приёма форм, размещённый отдельно от
+  статического сайта: серверная валидация, защита от спама, ограничение
+  частоты запросов, дублирующая доставка каждого обращения
+  (запись в хранилище + уведомление по email).
+- Аналитика: Яндекс Метрика подключается только в production. Отслеживаются
+  клики по CTA и контактам; цель отправки формы (form_submit) срабатывает
+  только после подтверждённого успешного ответа приёмника.
+- SEO: генерируемый `sitemap.xml`, зависимый от окружения `robots.txt`
+  (открыт в production, закрыт на preview), canonical-URL, мета-описания
+  страниц, структурированные данные, файл подтверждения владения доменом.
+- Разделение деплоев: ветка `production` собирает production, остальные
+  ветки получают preview-деплои, не индексируемые и без аналитики.
 
-## Technology stack
+## Технологический стек
 
-| Layer | Technology |
+| Уровень | Технология |
 |---|---|
-| Site generation | Eleventy (11ty) 3, Nunjucks templates |
-| Frontend | Vanilla HTML/CSS/JavaScript, self-hosted variable font (Inter) |
-| Backend | PHP (form receiver: validation, consent, records persistence, email notification) |
-| Deployment | Vercel (static hosting, branch-based production/preview) |
-| Analytics | Yandex Metrica with conversion goals |
-| AI-assisted development | Claude Code (Claude in the terminal) |
+| Генерация сайта | Eleventy (11ty) 3, шаблоны Nunjucks |
+| Front-end | нативный HTML/CSS/JavaScript, self-hosted вариативный шрифт Inter |
+| Backend | PHP (приёмник форм: валидация, согласие, сохранение записей, уведомление по email) |
+| Deploy | Vercel (статический хостинг, разделение production и preview) |
+| Аналитика | Яндекс Метрика с целями конверсии |
+| AI-разработка | Claude Code (Claude в терминале) |
 
-## Architecture
+## Архитектура
 
 ```mermaid
 flowchart LR
-  A[src: Nunjucks templates,<br/>JS, CSS, content] --> B[Eleventy build<br/>npm run build]
-  B --> C[_site static output]
-  C --> D[Vercel<br/>production branch]
-  C --> E[Vercel<br/>preview branches]
-  D --> F[Marketing AI website]
-  F --> G[Lead form POST]
-  G --> H[PHP receiver endpoint<br/>validation + honeypot + rate limit]
-  H --> I[Persistent record<br/>+ email notification]
-  H -- "success response" --> J[Browser fires<br/>Yandex Metrica goal]
+  A[src: Nunjucks-шаблоны,<br/>JS, CSS, контент] --> B[Eleventy build<br/>npm run build]
+  B --> C[_site статика]
+  C --> D[Vercel<br/>ветка production]
+  C --> E[Vercel<br/>preview-ветки]
+  D --> F[Сайт Marketing AI]
+  F --> G[Отправка формы]
+  G --> H[PHP-приёмник<br/>валидация + honeypot + rate limit]
+  H --> I[Сохранённая запись<br/>+ письмо]
+  H -- "успешный ответ" --> J[Браузер ставит<br/>цель Яндекс Метрики]
 ```
 
-Environment variables (set at build time, never committed):
+Переменные окружения (задаются на сборке, не хранятся в репозитории):
 `YANDEX_METRICA_ID`, `FORM_RECEIVER_URL`.
 
-## Key implementation aspects
+## Ключевые технические решения
 
-- **Single source of truth**: all navigation, service descriptions, and
-  contact entries are defined once in `src/_data/site.js` and rendered by
-  every page.
-- **Environment-aware output**: the same template generates an open
-  `robots.txt` with a sitemap link in production and a fully closed one on
-  preview builds; analytics and lead endpoints are wired accordingly.
-- **Secrets at build time**: sensitive values (analytics ID, receiver URL)
-  are injected through environment variables during the build and are
-  never stored in the repository.
-- **Form handling**: client-side validation, double-submit protection,
-  and a hidden honeypot field; the receiver rejects unsafe input,
-  enforces a strict request-body limit, throttles requests, and
-  acknowledges a single explicit consent per request.
-- **Conversion tracking done right**: the `form_submit` goal is sent only
-  after the receiver confirms a successful submission — not on clicks.
-- **Privacy compliance**: a separate explicit consent block (Russian
-  law 152-FZ, Article 9) is required for submission; the consent version
-  is recorded with each request.
+- **Единый источник правды**: навигация, описания услуг и контакты
+  заданы один раз в `src/_data/site.js` и рендерятся на всех страницах.
+- **Зависимость от окружения**: один шаблон даёт открытый `robots.txt`
+  со ссылкой на sitemap в production и полностью закрытый на preview;
+  аналитика и endpoint форм привязываются соответственно.
+- **Секреты на сборке**: чувствительные значения (ID аналитики, URL
+  приёмника) вводятся через переменные окружения при сборке и никогда
+  не хранятся в репозитории.
+- **Обработка форм**: клиентская валидация, защита от повторной отправки,
+  скрытое honeypot-поле; сервер проверяет поле ввода, ограничивает объём
+  запроса, применяет rate-limit и требует одного явного согласия
+  на каждый запрос.
+- **Честная конверсия**: цель `form_submit` срабатывает только когда
+  приёмник подтверждает успешную отправку — не по кликам.
+- **Соответствие 152-ФЗ**: отдельное явное согласие (ст. 9 152-ФЗ) перед
+  отправкой; версия согласия записывается с каждым обращением.
 
-## AI-assisted workflow
+## Процесс AI-assisted разработки
 
-Human (business owner):
+Человек (владелец бизнеса):
 
-- Defined the business requirements, target audience, and success criteria.
-- Designed the site structure, service taxonomy, and information architecture.
-- Wrote and edited all content: service descriptions, case studies, blog
-  posts, legal pages.
-- Set acceptance criteria for each release, reviewed and approved every
-  change before production.
+- формировал бизнес-требования, целевую аудиторию и критерии успеха;
+- проектировал структуру сайта, таксономию услуг и информационную архитектуру;
+- писал и правил весь контент: описания услуг, кейсы, статьи блога,
+  юридические страницы;
+- задавал критерии приёмки каждого релиза, проверял и согласовывал
+  каждый выпуск в production.
 
-AI-assisted (Claude Code):
+AI (Claude Code):
 
-- Implemented templates, page layouts, styles, and JavaScript from the
-  approved specification.
-- Built and maintained the form handler and its security hardening
-  through iterative review rounds.
-- Ran builds, verified output, diagnosed and fixed errors, and performed
-  pre-release checks (diff review, responsive measurements, production
-  smoke checks).
+- реализовывал шаблоны, лейауты, стили и JavaScript по утверждённой
+  спецификации;
+- построил и поддерживал обработчик форм и его защиту в итеративных
+  раундах ревью;
+- запускал сборки, проверял результат, диагностировал и исправлял ошибки,
+  проводил предрелизные проверки (ревью diff, замеры адаптивности,
+  проверки production).
 
-The AI acted under human direction at every step; design, positioning,
-and editorial decisions were made by the human.
+AI действовал под руководством человека на каждом шаге; дизайн, позиционирование
+и редакторские решения принимал человек.
 
-## Run locally
+## Запуск проекта
 
 ```bash
 npm install
-npm run dev     # dev server at http://localhost:8080
-npm run build   # build to _site/
+npm run dev     # dev-сервер на http://localhost:8080
+npm run build   # сборка в _site/
 ```
 
-For a fully functional build, create a local `.env` (git-ignored) with:
+Для полностью функциональной сборки нужны локальные `.env` (в .gitignore):
 
 ```
-YANDEX_METRICA_ID=<metrica counter id>
-FORM_RECEIVER_URL=<form endpoint url>
+YANDEX_METRICA_ID=<ID счётчика Метрики>
+FORM_RECEIVER_URL=<URL приёмника форм>
 ```
 
-Without them the site still builds and renders; analytics and the live
-form endpoint are wired only when these values are present.
+Без них сайт собирается и рендерится; аналитика и endpoint форм
+подключаются только при наличии этих значений.
 
-## Repository structure
+## Структура репозитория
 
 ```
 src/
-  _data/site.js          # site map: navigation, services, contacts (single source)
-  _includes/             # base layout, blog layout, lead form partial
-  assets/                # styles, JavaScript, images, fonts
-  *.njk                  # pages: home, services, cases, blog, contacts, policy
-  kejsy/                 # case-study pages (collection)
-  blog/                  # blog index and posts
+  _data/site.js          # карта сайта: навигация, услуги, контакты (одна точка правды)
+  _includes/             # корневой layout, блог-лейаут, партиал формы
+  assets/                # стили, JavaScript, изображения, шрифты
+  *.njk                  # страницы: главная, услуги, кейсы, блог, контакты, политика
+  kejsy/                 # страницы кейсов (коллекция)
+  blog/                  # блог: список и посты
   robots.njk, sitemap.njk
-eleventy.config.js       # build config + build-time env wiring
+eleventy.config.js       # конфигурация сборки + env-подстановка
 deploy/
-  leads-receiver.php     # server-side form receiver
-vercel.json              # build command and output directory
+  leads-receiver.php     # серверный приёмник форм
+vercel.json              # команда сборки и выходная директория
 ```
 
-## License and attribution
+## Лицензия и ограничения использования
 
-The source code in this repository is licensed under the [MIT License](LICENSE).
+Исходный код этого репозитория опубликован
+под [MIT License](LICENSE).
 
-The MIT license covers code only. It does **not** cover: the "Marketing AI" /
-Pavel Karikoff name and brand, editorial texts (service pages, case studies,
-blog articles, legal pages), images, logos, and identity assets. All rights
-to those materials remain with their respective owners. Case studies reference
-real client work. Client and company names are trademarks or property of their
-respective owners.
+MIT-лицензия покрывает **только код**. Она **не** покрывает: название
+«Marketing AI» и личный бренд Павла Карикова, редакционные тексты
+(страницы услуг, кейсы, статьи, юридические страницы), изображения,
+логотипы и фирменные материалы. Все права на эти материалы остаются
+у соответствующих правообладателей. Кейсы ссылаются на реальные
+проекты; названия клиентов и компаний являются товарными знаками или
+собственностью соответствующих владельцев.
 
-## Project status
+## Статус проекта
 
-In production at https://www.marketing-ai-pk.ru/ — built and maintained
-as a live commercial website, not a demo.
+В production на https://www.marketing-ai-pk.ru/ — разрабатывался
+и поддерживается как действующий коммерческий сайт, а не демо.
