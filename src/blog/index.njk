@@ -13,7 +13,7 @@ description: "Практические статьи о маркетинге, п�
 </p>
 
 <div class="cards">
-  {%- for p in collections.blog %}
+  {%- for p in collections.blog | reverse %}
   <article class="card">
     {%- if p.data.date %}
     <p class="card-meta">
